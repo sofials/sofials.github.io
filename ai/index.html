@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofia Lo Sardo, computer vision e agenti AI</title>
+<meta name="description" content="Progetti di computer vision, Vision-Language Model e agenti AI di Sofia Lo Sardo, laureanda magistrale al Politecnico di Torino.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Stessa famiglia della guida (rosso pieno, crema, bastone condensato), ma impaginata come un portfolio a doppia pagina. */
+  :root { --red:#A3170C; --cream:#FFF8E2; --paper:#FFFCF0; --ink:#1C1A17; --muted:#6A6257; --line:#E6DCC2; --cream-60:#FFF8E299; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 "Space Grotesk", system-ui, sans-serif; }
+  a { color:inherit; text-underline-offset:3px; }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .big { font-family:Anton, "Arial Narrow", sans-serif; font-weight:400; text-transform:uppercase; line-height:.9; letter-spacing:.005em; margin:0; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 28px; }
+  .todo { background:#FFE07A; color:var(--ink); padding:0 4px; } /* segnaposto: da sostituire prima di pubblicare */
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+
+<style>
+  .hero { background:var(--red); color:var(--cream); }
+  .nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; padding:22px 0; font-size:15px; }
+  .nav a { text-decoration:none; } .nav a:hover { text-decoration:underline; }
+  .heroGrid { display:grid; grid-template-columns:1fr 340px; gap:48px; align-items:end; padding:40px 0 64px; }
+  .hero h1 { font-size:clamp(64px, 11vw, 150px); }
+  .hero p { max-width:44ch; font-size:18px; margin:22px 0 0; }
+  .hero .small { font-size:15px; color:var(--cream-60); }
+  .phone { width:340px; height:690px; border:10px solid var(--ink); border-radius:44px; overflow:hidden; background:var(--ink); justify-self:end; }
+  .phone iframe { width:100%; height:100%; border:0; display:block; }
+  .phoneCap { font-size:14px; color:var(--cream-60); margin-top:10px; text-align:center; }
+  .openGuide { display:none; }
+  @media (max-width:860px) {
+    .heroGrid { grid-template-columns:1fr; gap:24px; }
+    .phone, .phoneCap { display:none; }
+    .openGuide { display:inline-block; margin-top:22px; background:var(--cream); color:var(--red); font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; }
+  }
+</style>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <span>sofia lo sardo</span><span>torino</span>
+      <a href="cv.pdf">cv</a><a href="https://github.com/sofials">github</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="mailto:sofia.losardo@gmail.com">email</a>
+    </nav>
+    <div class="heroGrid">
+      <div>
+        <h1 class="big">Computer vision e agenti AI</h1>
+        <p>Sono laureanda magistrale in Ingegneria del Cinema e dei Media Digitali al Politecnico di Torino, laurea a marzo 2027.
+           Costruisco sistemi che guardano il mondo da una camera e misuro quanto funzionano davvero, fuori dalle foto perfette.</p>
+        <p class="small">Qui ci sono i progetti tecnici. Il lavoro in XR e i progetti creativi sono nel <a href="https://sofials.github.io">portfolio principale</a>.</p>
+        <a class="openGuide" href="guida/">Apri la guida di Torino</a>
+      </div>
+      <div>
+        <div class="phone"><iframe src="guida/" title="La guida di Torino, demo dal vivo" loading="lazy" allow="camera"></iframe></div>
+        <div class="phoneCap">La guida, dal vivo. <a href="guida/">Aprila a schermo intero</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .project { padding:72px 0; border-bottom:1px solid var(--line); }
+  .project h2 { font-size:clamp(52px, 8vw, 112px); color:var(--red); margin-bottom:28px; }
+  .cols { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; }
+  .cols p { margin:0 0 14px; max-width:60ch; }
+  .when { font-size:15px; color:var(--muted); margin:0 0 18px; }
+  dl { margin:0; display:grid; grid-template-columns:110px 1fr; gap:8px 16px; font-size:16px; }
+  dt { color:var(--muted); } dd { margin:0; }
+  table { border-collapse:collapse; width:100%; font-size:16px; margin:6px 0 10px; }
+  th, td { text-align:left; padding:8px 10px 8px 0; border-bottom:1px solid var(--line); }
+  th { font-weight:500; color:var(--muted); font-size:14px; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .links { font-size:15px; margin-top:16px; display:flex; gap:18px; flex-wrap:wrap; }
+  figure { margin:0; }
+  figure img { width:100%; display:block; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:6px; }
+  figure.wide { margin-top:40px; max-width:900px; }
+  .tableNote { font-size:15px; color:var(--muted); }
+  .chart { margin-top:22px; font-size:14px; }
+  .legend { display:flex; gap:16px; flex-wrap:wrap; color:var(--muted); margin-bottom:8px; }
+  .legend i { display:inline-block; width:12px; height:12px; margin-right:6px; vertical-align:-1px; }
+  .cat { display:grid; grid-template-columns:90px 1fr 92px; gap:10px; align-items:center; padding:3px 0; }
+  .cat .v { text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); }
+  .bars { position:relative; display:grid; gap:2px; }
+  .bars::after { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; border-left:1px dashed var(--muted); }
+  .bars i, .legend i { height:7px; display:block; }
+  .legend i { display:inline-block; height:12px; }
+  i.pc { background:var(--red); } i.vl { background:var(--ink); opacity:.45; }
+  @media (max-width:860px) { .cols { grid-template-columns:1fr; gap:28px; } dl { grid-template-columns:1fr; } dt { margin-top:6px; } }
+</style>
+<main>
+
+<section class="project" id="difetti">
+  <div class="wrap">
+    <h2 class="big">Pezzo buono o difettoso?</h2>
+    <div class="cols">
+      <div>
+        <p class="when">Dicembre 2026, esperimento personale su Kaggle (GPU T4)</p>
+        <p>Su una linea di ispezione quasi tutti i pezzi sono buoni e i difetti sono rari e sempre diversi. Ho confrontato un metodo che impara
+           solo dai pezzi buoni con un Vision-Language Model a cui chiedo semplicemente se il pezzo ha un difetto.</p>
+        <p>Nella tesi ho visto che un VLM riconosce i passi di un montaggio ma fatica a distinguere un pezzo montato bene da uno montato male.
+           Qui misuro la stessa cosa su un benchmark industriale pubblico.</p>
+        <dl>
+          <dt>Dati</dt><dd>MVTec AD, 15 categorie di oggetti e texture industriali, con i difetti annotati al pixel.</dd>
+          <dt>Metodi</dt><dd>PatchCore reimplementato in modo compatto (feature WideResNet-50, memoria di patch con coreset, mappa di calore);
+              Qwen2.5-VL-3B senza addestramento, con la probabilità di rispondere "yes" come punteggio.</dd>
+          <dt>Metrica</dt><dd>AUROC sulle stesse immagini per entrambi; per PatchCore anche la localizzazione al pixel.</dd>
+        </dl>
+        <div class="links"><a href="https://github.com/sofials/sofials.github.io/blob/main/ai/difetti/pezzo_buono_o_difettoso.ipynb">Notebook</a></div>
+      </div>
+      <div>
+        <table>
+          <thead><tr><th>Media su 15 categorie</th><th class="num">AUROC immagine</th><th class="num">AUROC pixel</th></tr></thead>
+          <tbody>
+            <tr><td>PatchCore, solo pezzi buoni</td><td class="num">0,988</td><td class="num">0,979</td></tr>
+            <tr><td>VLM senza addestramento</td><td class="num">0,832</td><td class="num">non calcolata</td></tr>
+          </tbody>
+        </table>
+        <p class="tableNote">Sulle stesse 600 immagini date al VLM, PatchCore arriva a 0,987. PatchCore impiega circa 150 ms per immagine, il VLM circa 550 ms.</p>
+        <p>PatchCore non ha mai visto un difetto, eppure li riconosce quasi tutti e indica dove sono. Il VLM capisce qualcosa, ma dice "difettoso" solo nel 12% dei casi,
+           anche se metà dei pezzi lo sono. Va bene sulle texture (tessuto, pelle, legno) e male quando il difetto è un pezzo che manca o è montato storto
+           (dado, transistor, vite): lo stesso limite che vedo nella tesi. Da solo non basta; accanto a un metodo specializzato può spiegare a parole cosa è stato trovato.</p>
+        <div class="chart" role="img" aria-label="AUROC per categoria: PatchCore quasi sempre sopra 0,95, il VLM tra 0,64 e 0,99">
+          <div class="legend"><span><i class="pc"></i>PatchCore</span><span><i class="vl"></i>VLM</span><span class="half">la linea tratteggiata è 0,5, cioè il caso</span></div>
+          <div class="cat"><span>bottle</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:90.7%"></i></div><span class="v">1,00 / 0,91</span></div><div class="cat"><span>cable</span><div class="bars"><i class="pc" style="width:99.8%"></i><i class="vl" style="width:81.8%"></i></div><span class="v">1,00 / 0,82</span></div><div class="cat"><span>capsule</span><div class="bars"><i class="pc" style="width:94.3%"></i><i class="vl" style="width:74.9%"></i></div><span class="v">0,94 / 0,75</span></div><div class="cat"><span>carpet</span><div class="bars"><i class="pc" style="width:98.0%"></i><i class="vl" style="width:98.1%"></i></div><span class="v">0,98 / 0,98</span></div><div class="cat"><span>grid</span><div class="bars"><i class="pc" style="width:99.8%"></i><i class="vl" style="width:94.9%"></i></div><span class="v">1,00 / 0,95</span></div><div class="cat"><span>hazelnut</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:98.9%"></i></div><span class="v">1,00 / 0,99</span></div><div class="cat"><span>leather</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:99.5%"></i></div><span class="v">1,00 / 0,99</span></div><div class="cat"><span>metal nut</span><div class="bars"><i class="pc" style="width:99.8%"></i><i class="vl" style="width:63.7%"></i></div><span class="v">1,00 / 0,64</span></div><div class="cat"><span>pill</span><div class="bars"><i class="pc" style="width:95.0%"></i><i class="vl" style="width:78.7%"></i></div><span class="v">0,95 / 0,79</span></div><div class="cat"><span>screw</span><div class="bars"><i class="pc" style="width:96.0%"></i><i class="vl" style="width:67.0%"></i></div><span class="v">0,96 / 0,67</span></div><div class="cat"><span>tile</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:89.4%"></i></div><span class="v">1,00 / 0,89</span></div><div class="cat"><span>toothbrush</span><div class="bars"><i class="pc" style="width:99.2%"></i><i class="vl" style="width:76.2%"></i></div><span class="v">0,99 / 0,76</span></div><div class="cat"><span>transistor</span><div class="bars"><i class="pc" style="width:99.5%"></i><i class="vl" style="width:65.1%"></i></div><span class="v">0,99 / 0,65</span></div><div class="cat"><span>wood</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:98.7%"></i></div><span class="v">1,00 / 0,99</span></div><div class="cat"><span>zipper</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:70.8%"></i></div><span class="v">1,00 / 0,71</span></div>
+        </div>
+      </div>
+    </div>
+    <figure class="wide"><img src="difetti/esempi.jpg" alt="Tre pezzi difettosi: la foto, la mappa di calore di PatchCore sul difetto e la maschera del difetto vero" loading="lazy">
+      <figcaption>Tre pezzi difettosi. PatchCore colora di rosso il punto giusto; il VLM dà a tutti e tre una probabilità di difetto sotto 0,5, quindi direbbe che sono buoni.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+  #guida { background:var(--red); color:var(--cream); border-bottom:0; }
+  #guida h2 { color:var(--cream); }
+  #guida .when, #guida dt { color:var(--cream-60); }
+  .score { display:flex; gap:40px; flex-wrap:wrap; margin:6px 0 24px; }
+  .score div { font-size:15px; max-width:22ch; }
+  .score b { display:block; font:400 64px/1 Anton, sans-serif; white-space:nowrap; }
+  .tiles { display:grid; grid-template-columns:repeat(5, 1fr); gap:8px; margin-top:36px; }
+  .tile { position:relative; aspect-ratio:3/4; overflow:hidden; background:#7E0F07; }
+  .tile img { width:100%; height:100%; object-fit:cover; }
+  .tile figcaption { position:absolute; left:0; right:0; bottom:0; margin:0; padding:22px 8px 7px; font-size:12px; line-height:1.3; color:var(--cream);
+                      background:linear-gradient(transparent, #1C1A17E6); }
+  .tile figcaption b { display:block; font-weight:700; }
+  .tile.miss { outline:4px solid var(--cream); outline-offset:-4px; }
+  .credits { font-size:12px; color:var(--cream-60); margin-top:16px; }
+  .credits summary { cursor:pointer; color:var(--cream); }
+  @media (max-width:860px) { .tiles { grid-template-columns:repeat(2, 1fr); } }
+</style>
+<section class="project" id="guida">
+  <div class="wrap">
+    <h2 class="big">La guida di Torino</h2>
+    <div class="cols">
+      <div>
+        <p class="when">Dicembre 2026, web app per telefono, Gemini API e ricerca nei testi direttamente nel browser</p>
+        <p>Inquadri un luogo: un Vision-Language Model riconosce quale luogo della guida stai guardando, poi l'assistente risponde
+           alle domande usando solo i testi della guida e indica la fonte. Se il luogo non c'è, o la risposta non c'è, lo dice invece di inventare.</p>
+        <p>È l'architettura della mia tesi, camera, poi un VLM che capisce il contesto, poi un assistente, applicata alla visita di una città.</p>
+        <div class="links"><a href="guida/">Prova la guida</a><a href="https://github.com/sofials/sofials.github.io/tree/main/ai/guida">Codice</a></div>
+      </div>
+      <div>
+        <p>L'ho provata su 25 foto prese da Wikimedia Commons, scelte apposta normali: tram e cavi davanti, neve, folla, un rally in piazza,
+           scorci tra i palazzi, una sala del museo. Cinque sono di luoghi che nella guida non ci sono.</p>
+        <div class="score">
+          <div><b>20 su 20</b>luoghi della guida riconosciuti</div>
+          <div><b>4 su 5</b>luoghi fuori dalla guida rifiutati</div>
+        </div>
+        <p>L'errore: Piazza Vittorio Veneto scambiata per Piazza San Carlo, con confidenza 0,95. Sono due piazze porticate di Torino;
+           una confidenza alta non basta a escludere questi casi. È un test piccolo, con foto scelte a mano, non un benchmark.</p>
+      </div>
+    </div>
+    <div class="tiles">
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mole_Antonelliana_le_1_avril_2024.jpg?width=400" alt="Mole Antonelliana"><figcaption><b>Mole Antonelliana</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino_-_Mole_Antonelliana_-_2024-09-12_18-41-06_001.jpg?width=400" alt="Mole Antonelliana"><figcaption><b>Mole Antonelliana</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mole_antonellia.TURIN.%D7%9E%D7%92%D7%93%D7%9C_%D7%9E%D7%95%D7%9C%D7%90_%D7%90%D7%A0%D7%98%D7%95%D7%A0%D7%9C%D7%99%D7%94_%D7%98%D7%95%D7%A8%D7%99%D7%A0%D7%95.jpg?width=400" alt="Mole Antonelliana"><figcaption><b>Mole Antonelliana</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Paratissima.jpg?width=400" alt="Mole Antonelliana"><figcaption><b>Mole Antonelliana</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/P-MADAMA-P1020577.jpg?width=400" alt="Palazzo Madama"><figcaption><b>Palazzo Madama</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Green_tram_Turin_14-3-22.jpg?width=400" alt="Palazzo Madama"><figcaption><b>Palazzo Madama</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Palazzo_Madama_Turin_14-2-22.jpg?width=400" alt="Palazzo Madama"><figcaption><b>Palazzo Madama</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino_160.jpg?width=400" alt="Palazzo Madama"><figcaption><b>Palazzo Madama</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Turin_Egyptian_Museum_22-3-22.jpg?width=400" alt="Museo Egizio"><figcaption><b>Museo Egizio</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Egyptian_Museum%2C_Turin_%281%29.jpg?width=400" alt="Museo Egizio"><figcaption><b>Museo Egizio</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Museo_Egizio_%28Torino%29_01.jpg?width=400" alt="Museo Egizio"><figcaption><b>Museo Egizio</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino_-_Museo_Egizio_-_2024-09-18_20-54-44_001.jpg?width=400" alt="Museo Egizio, interno"><figcaption><b>Museo Egizio, interno</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Ottagono_La_Salle_Torino.jpg?width=400" alt="Gran Madre di Dio"><figcaption><b>Gran Madre di Dio</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chiesa_della_Gran_Madre_di_Dio.jpg?width=400" alt="Gran Madre di Dio"><figcaption><b>Gran Madre di Dio</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Chiesa_della_Grande_Madre_di_Dio_%28Torino%2C_Piemonte%29.jpg?width=400" alt="Gran Madre di Dio"><figcaption><b>Gran Madre di Dio</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino-_Chiesa_della_Gran_Madre_di_Dio_-_52736801108.jpg?width=400" alt="Gran Madre di Dio"><figcaption><b>Gran Madre di Dio</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Piazza_San_Carlo_-_panoramio.jpg?width=400" alt="Piazza San Carlo"><figcaption><b>Piazza San Carlo</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/1993_Lancia_Delta_HF_Integrale_Evoluzione_in_Turin%2C_2006_%281%29.jpg?width=400" alt="Piazza San Carlo"><figcaption><b>Piazza San Carlo</b><span>riconosciuto, 0,99</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Los_olvidados_%284260219864%29.jpg?width=400" alt="Piazza San Carlo"><figcaption><b>Piazza San Carlo</b><span>riconosciuto, 0,95</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino_Piazza_San_Carlo_01.jpg?width=400" alt="Piazza San Carlo"><figcaption><b>Piazza San Carlo</b><span>riconosciuto, 1,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino_2007_69_%288192134313%29.jpg?width=400" alt="Piazza Vittorio Veneto"><figcaption><b>Piazza Vittorio Veneto</b><span>rifiutato: non è nella guida, 0,95</span></figcaption></figure>
+<figure class="tile miss"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Torino_Piazza_Vittorio_Veneto_23.jpg?width=400" alt="Piazza Vittorio Veneto"><figcaption><b>Piazza Vittorio Veneto</b><span>scambiato per Piazza San Carlo, 0,95</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Stazione_Lingotto.jpg?width=400" alt="Stazione Lingotto"><figcaption><b>Stazione Lingotto</b><span>rifiutato: non è nella guida, 0,00</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0387.jpg?width=400" alt="Pantheon, Roma"><figcaption><b>Pantheon, Roma</b><span>rifiutato: non è nella guida, 0,95</span></figcaption></figure>
+<figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/A_daytime_view_of_Colosseum%2C_Rome_6.jpg?width=400" alt="Colosseo, Roma"><figcaption><b>Colosseo, Roma</b><span>rifiutato: non è nella guida, 1,00</span></figcaption></figure>
+    </div>
+    <details class="credits"><summary>Crediti delle foto</summary><p>Tutte da Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Mole_Antonelliana_le_1_avril_2024.jpg">Mole Antonelliana le 1 avril 2024.jpg</a> (Alex Sirac, CC BY 4.0); <a href="https://commons.wikimedia.org/wiki/File:Torino_-_Mole_Antonelliana_-_2024-09-12_18-41-06_001.jpg">Torino - Mole Antonelliana - 2024-09-12 18-41-06 001.jpg</a> (Luca Petrino, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Mole_antonellia.TURIN.%D7%9E%D7%92%D7%93%D7%9C_%D7%9E%D7%95%D7%9C%D7%90_%D7%90%D7%A0%D7%98%D7%95%D7%A0%D7%9C%D7%99%D7%94_%D7%98%D7%95%D7%A8%D7%99%D7%A0%D7%95.jpg">Mole antonellia.TURIN.מגדל מולא אנטונליה טורינו.jpg</a> (Avisadehh, CC0); <a href="https://commons.wikimedia.org/wiki/File:Paratissima.jpg">Paratissima.jpg</a> (Nannini.federica, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:P-MADAMA-P1020577.jpg">P-MADAMA-P1020577.jpg</a> (Ugo DOVIS, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Green_tram_Turin_14-3-22.jpg">Green tram Turin 14-3-22.jpg</a> (Jeanne Griffin, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Palazzo_Madama_Turin_14-2-22.jpg">Palazzo Madama Turin 14-2-22.jpg</a> (Jeanne Griffin, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Torino_160.jpg">Torino 160.jpg</a> (FrDr, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Turin_Egyptian_Museum_22-3-22.jpg">Turin Egyptian Museum 22-3-22.jpg</a> (Jeanne Griffin, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Egyptian_Museum%2C_Turin_%281%29.jpg">Egyptian Museum, Turin (1).jpg</a> (Richard Mortel, CC BY 2.0); <a href="https://commons.wikimedia.org/wiki/File:Museo_Egizio_%28Torino%29_01.jpg">Museo Egizio (Torino) 01.jpg</a> (FrDr, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Torino_-_Museo_Egizio_-_2024-09-18_20-54-44_001.jpg">Torino - Museo Egizio - 2024-09-18 20-54-44 001.jpg</a> (Barbaragerosa, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Ottagono_La_Salle_Torino.jpg">Ottagono La Salle Torino.jpg</a> (Walty1971, pubblico dominio); <a href="https://commons.wikimedia.org/wiki/File:Chiesa_della_Gran_Madre_di_Dio.jpg">Chiesa della Gran Madre di Dio.jpg</a> (Pulcisinfundo, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Chiesa_della_Grande_Madre_di_Dio_%28Torino%2C_Piemonte%29.jpg">Chiesa della Grande Madre di Dio (Torino, Piemonte).jpg</a> (Anna Eden 86, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Torino-_Chiesa_della_Gran_Madre_di_Dio_-_52736801108.jpg">Torino- Chiesa della Gran Madre di Dio - 52736801108.jpg</a> (Jorge Franganillo, CC BY 2.0); <a href="https://commons.wikimedia.org/wiki/File:Piazza_San_Carlo_-_panoramio.jpg">Piazza San Carlo - panoramio.jpg</a> (Mister No, CC BY 3.0); <a href="https://commons.wikimedia.org/wiki/File:1993_Lancia_Delta_HF_Integrale_Evoluzione_in_Turin%2C_2006_%281%29.jpg">1993 Lancia Delta HF Integrale Evoluzione in Turin, 2006 (1).jpg</a> (Tony Harrison, CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Los_olvidados_%284260219864%29.jpg">Los olvidados (4260219864).jpg</a> (Estitxu Carton, CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Torino_Piazza_San_Carlo_01.jpg">Torino Piazza San Carlo 01.jpg</a> (Zairon, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Torino_2007_69_%288192134313%29.jpg">Torino 2007 69 (8192134313).jpg</a> (Alain Rouiller, CC BY-SA 2.0); <a href="https://commons.wikimedia.org/wiki/File:Torino_Piazza_Vittorio_Veneto_23.jpg">Torino Piazza Vittorio Veneto 23.jpg</a> (Zairon, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:Stazione_Lingotto.jpg">Stazione Lingotto.jpg</a> (Pmk58, CC0); <a href="https://commons.wikimedia.org/wiki/File:%CE%A0%CE%AC%CE%BD%CE%B8%CE%B5%CE%BF%CE%BD_%CE%A1%CF%8E%CE%BC%CE%B7%CF%82_2025-10-14_0387.jpg">Πάνθεον Ρώμης 2025-10-14 0387.jpg</a> (C messier, CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:A_daytime_view_of_Colosseum%2C_Rome_6.jpg">A daytime view of Colosseum, Rome 6.jpg</a> (Sanjib Chaudhary, CC BY-SA 4.0).</p></details>
+  </div>
+</section>
+
+<section class="project" id="tesi">
+  <div class="wrap">
+    <h2 class="big">La tesi</h2>
+    <div class="cols">
+      <div>
+        <p class="when">2026, in corso, Politecnico di Torino, relatori Manuri e Sanna</p>
+        <p>Un assistente che, dalla camera di un visore Meta Quest 3S, segue un operatore durante un montaggio e riconosce i passi e gli
+           errori d'ordine, unendo il grafo della procedura ricavato dal manuale e un Vision-Language Model interrogato con domande mirate.</p>
+      </div>
+      <dl>
+        <dt>Modello</dt><dd>Qwen3.5-9B con fine-tuning LoRA su IndustReal e Assembly101, confrontato con NVIDIA Cosmos3 Nano.</dd>
+        <dt>Valutazione</dt><dd>Contro i metodi pubblicati, con le baseline di IndustReal rieseguite sulle stesse registrazioni.</dd>
+        <dt>Risultati</dt><dd>Alla pari con i metodi pubblicati sugli errori d'ordine di Assembly101; sotto la baseline migliore sul riconoscimento dei passi di IndustReal.</dd>
+        <dt>Limite</dt><dd>Non distingue ancora un pezzo montato bene da uno montato male.</dd>
+        <dt>Sistema</dt><dd>vLLM in Docker (API compatibile OpenAI, tool calling) su NVIDIA DGX Spark; app Unity sul visore.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .others { display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; }
+  .others h3 { font:400 34px/.95 Anton, sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 10px; }
+  .others p { margin:0; font-size:16px; }
+  @media (max-width:860px) { .others { grid-template-columns:1fr; } }
+</style>
+<section class="project" id="altri">
+  <div class="wrap">
+    <h2 class="big">Altri progetti</h2>
+    <div class="others">
+      <div><h3>Gestural Canvas</h3><p>Un ambiente generativo controllato con i gesti della mano: classificatore Random Forest sui landmark di MediaPipe (99% di accuracy) in un'app Unity WebGL.</p></div>
+      <div><h3>AR markerless da zero</h3><p>Realtà aumentata senza marker e senza librerie AR: feature ORB, stima robusta con RANSAC e posa della camera con solvePnP, in Python e OpenCV.</p></div>
+      <div><h3>Agente GAIA</h3><p>Un agente LLM che risponde a domande complesse usando strumenti esterni e passa da sola a un altro modello quando uno fallisce.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+  footer { background:var(--red); color:var(--cream); padding:56px 0 40px; }
+  footer .big { font-size:clamp(48px, 8vw, 100px); }
+  footer .nav { padding:22px 0 0; }
+  .stack { font-size:15px; color:var(--cream-60); margin-top:28px; }
+</style>
+<footer>
+  <div class="wrap">
+    <p class="big">Scrivimi</p>
+    <div class="nav"><a href="mailto:sofia.losardo@gmail.com">sofia.losardo@gmail.com</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="https://github.com/sofials">github</a><a href="cv.pdf">cv</a></div>
+    <p class="stack">Python, PyTorch, OpenCV, MediaPipe, Hugging Face, vLLM, Docker, Git, Linux, C#, Unity, TypeScript</p>
+  </div>
+</footer>
+
+</body>
+</html>
