@@ -43,8 +43,8 @@
 <header class="hero">
   <div class="wrap">
     <nav class="nav">
-      <span>sofia lo sardo</span><span>torino</span>
-      <a href="https://sofials.github.io/">portfolio xr</a><a href="cv.pdf">cv</a><a href="https://github.com/sofials">github</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="mailto:sofia.losardo@gmail.com">email</a>
+      <a href="../">sofia lo sardo</a><span>torino</span>
+      <a href="../xr/">portfolio xr</a><a href="cv.pdf">cv</a><a href="https://github.com/sofials">github</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="mailto:sofia.losardo@gmail.com">email</a>
     </nav>
     <div class="heroGrid">
       <div>
@@ -208,10 +208,10 @@
 
 <section class="project" id="tesi">
   <div class="wrap">
-    <h2 class="big">La tesi</h2>
+    <h2 class="big">La tesi <span class="wip">work in progress</span></h2>
     <div class="cols">
       <div>
-        <p class="when">In corso, Politecnico di Torino</p>
+        <p class="when">Politecnico di Torino</p>
         <p>Un assistente per chi monta un oggetto seguendo un manuale. Guarda il lavoro dalla camera di un Meta Quest 3S, capisce a che
            passo sei e ti avvisa se ne salti uno o li fai nell'ordine sbagliato.</p>
         <p>Unisce la sequenza dei passi ricavata dal manuale e un Vision-Language Model a cui faccio domande mirate su ogni passo.</p>
@@ -228,6 +228,8 @@
 </section>
 
 <style>
+  .wip { display:inline-block; vertical-align:middle; font:700 15px/1 "Space Grotesk", sans-serif; text-transform:none; letter-spacing:0;
+         color:var(--paper); background:var(--red); padding:8px 12px; border-radius:999px; transform:translateY(-.35em); }
   .others { display:grid; grid-template-columns:repeat(2, 1fr); gap:36px; }
   .card { text-decoration:none; display:block; }
   .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; margin-bottom:14px; }

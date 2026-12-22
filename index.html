@@ -1,111 +1,103 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sofia Lo Sardo — XR & AI Developer</title>
-  <meta name="description" content="Sofia Lo Sardo — XR & AI developer. VR, AR, computer vision, AI agents for immersive experiences.">
-  <meta property="og:title" content="Sofia Lo Sardo — XR & AI Developer">
-  <meta property="og:description" content="XR and artificial intelligence, for worlds that respond.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1795633523">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sofia Lo Sardo</title>
+<meta name="description" content="Sofia Lo Sardo, Ingegneria del Cinema e dei Media Digitali al Politecnico di Torino. Portfolio XR e portfolio di computer vision e AI.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* Il viola a onde del banner LinkedIn come fondo vivo; le due porte prendono ciascuna il carattere del proprio portfolio. */
+  :root { --violet:#3A1FC1; --violet-deep:#24107E; --lav:#D9D1FF; --white:#FFFFFF; --red:#A3170C; --cream:#FFF8E2; --xr-bg:#0E0C1A; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--violet-deep); color:var(--white); font:16px/1.5 "Space Grotesk", system-ui, sans-serif; }
+  a { color:inherit; }
+  :focus-visible { outline:3px solid var(--white); outline-offset:4px; }
+  #silk { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  .page { position:relative; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 22px 32px; gap:40px; }
+  .me { text-align:center; }
+  .me img { width:140px; height:140px; border-radius:50%; border:4px solid var(--white); object-fit:cover; display:block; margin:0 auto 18px; }
+  .me h1 { font:400 clamp(48px, 9vw, 84px)/1 "Instrument Serif", Georgia, serif; margin:0; }
+  .me p { margin:10px 0 0; font-size:17px; color:var(--lav); }
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:16px; width:min(920px, 100%); }
+  .door { display:flex; flex-direction:column; justify-content:space-between; min-height:250px; padding:26px 26px 22px; text-decoration:none; border-radius:4px; transition:transform .2s; }
+  .door:hover { transform:translateY(-4px); }
+  .door p { margin:0; font-size:16px; max-width:30ch; }
+  .door span { font-size:15px; text-decoration:underline; text-underline-offset:4px; }
+  .door.xr { background:var(--xr-bg); color:var(--white); }
+  .door.xr b { font:italic 400 clamp(60px, 8vw, 96px)/.95 "Instrument Serif", Georgia, serif; }
+  .door.ai { background:var(--red); color:var(--cream); }
+  .door.ai b { font:400 clamp(60px, 8vw, 96px)/.95 Anton, "Arial Narrow", sans-serif; text-transform:uppercase; }
+  .links { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; font-size:15px; }
+  @media (max-width:680px) { .doors { grid-template-columns:1fr; } .door { min-height:190px; } }
+  @media (prefers-reduced-motion:reduce) { .door { transition:none; } }
+</style>
 </head>
-<body class="home">
-  <header class="nav">
-    <a class="nav-logo" href="#top">sofia<span>.xr</span></a>
-    <nav class="nav-links">
-      <a href="#work" data-i18n="nav.work">Progetti</a>
-      <a href="#lab" data-i18n="nav.lab">Lab</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-      <a href="#contact" data-i18n="nav.contact">Contatti</a>
-    </nav>
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button data-lang="it">IT</button><button data-lang="en">EN</button>
-    </div>
+<body>
+<canvas id="silk" aria-hidden="true"></canvas>
+<div class="page">
+  <header class="me">
+    <img src="assets/sofia-ritratto.webp" alt="Sofia Lo Sardo">
+    <h1>Sofia Lo Sardo</h1>
+    <p>Ingegneria del Cinema e dei Media Digitali, Politecnico di Torino</p>
   </header>
-
-  <section class="hero" id="top">
-    <video class="hero-video" playsinline muted preload="auto" aria-hidden="true"></video>
-    <video class="hero-video" playsinline muted preload="none" aria-hidden="true"></video>
-    <div class="hero-content win">
-      <div class="win-bar"><span class="mono">~/home/sofia_lo_sardo/readme.txt</span><i></i><i></i><i></i></div>
-      <div class="hero-body">
-        <h1>Sofia <em>Lo&nbsp;Sardo</em></h1>
-        <p class="hero-role mono" data-i18n="hero.role">XR &amp; AI developer</p>
-        <p class="hero-line" data-i18n="hero.line"></p>
-        <a class="hero-cta" href="#work"><span data-i18n="hero.cta">entra</span> ↓</a>
-      </div>
-    </div>
-    <div class="hero-hud mono">
-      <a class="hero-now" href="#"><b>▶</b> <span></span> · Blender</a>
-      <button class="hero-sound" aria-pressed="false">♪ <span>audio off</span></button>
-    </div>
-  </section>
-
-  <main>
-    <section class="section" id="work">
-      <div class="section-head">
-        <h2 data-i18n="work.title">Progetti</h2>
-        <p data-i18n="work.sub"></p>
-      </div>
-      <div class="filters" id="filters" role="toolbar" aria-label="Filter"></div>
-      <div class="grid" id="grid"></div>
-    </section>
-
-    <section class="section lab" id="lab">
-      <div class="section-head">
-        <h2 data-i18n="lab.title">Lab</h2>
-              </div>
-      <div id="lab-list"></div>
-    </section>
-
-    <section class="section about" id="about">
-      <div class="about-grid">
-        <div class="about-photo">
-          <div class="win">
-            <div class="win-bar"><span class="mono">sofia.png</span><i></i><i></i><i></i></div>
-            <div class="win-body photo-ph">
-              <img src="assets/sofia.jpg" alt="Sofia Lo Sardo" onerror="this.closest('.about-grid').classList.add('no-photo')">
-            </div>
-          </div>
-        </div>
-        <div class="about-text">
-          <h2 data-i18n="about.title">About</h2>
-          <p data-i18n="about.p1"></p>
-          <p data-i18n="about.p2"></p>
-          <p data-i18n="about.p3"></p>
-          <div class="now">
-            <p class="mono now-label">● <span data-i18n="now.title">Ora</span></p>
-            <p data-i18n="now.p"></p>
-            </div>
-          <h3 class="mono" data-i18n="skills.title">Strumenti</h3>
-          <ul class="skills">
-            <li>Unity · C#</li><li>XR Interaction Toolkit</li><li>VFX Graph</li><li>Shader Graph</li>
-            <li>Unreal Engine 5</li><li>Blender</li><li>Nuke</li><li>Python · OpenCV</li>
-            <li>MediaPipe</li><li>scikit-learn</li><li>MindAR · A-Frame</li><li>JS / TS · React</li><li>Firebase</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section contact" id="contact">
-      <h2 data-i18n="contact.title">Scrivimi</h2>
-      <p data-i18n="contact.p"></p>
-      <div class="contact-links">
-        <a class="pill" href="mailto:sofia.losardo@gmail.com">sofia.losardo@gmail.com</a>
-        <a class="pill" href="https://www.linkedin.com/in/sofia-lo-sardo/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a class="pill" href="https://github.com/sofials" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer mono">© <span id="year"></span> Sofia Lo Sardo</footer>
-
-  <script src="js/projects.js?v=1795633523"></script>
-  <script src="js/common.js?v=1795633523"></script>
-  <script src="js/home.js?v=1795633523"></script>
-  <script src="js/hero.js?v=1795633523"></script>
+  <nav class="doors" aria-label="Scegli un portfolio">
+    <a class="door xr" href="xr/">
+      <b>XR</b>
+      <p>Realtà virtuale e aumentata, installazioni interattive, animazione e giochi.</p>
+      <span>Apri il portfolio XR</span>
+    </a>
+    <a class="door ai" href="ai/">
+      <b>AI</b>
+      <p>Computer vision, Vision-Language Model e agenti, provati su dati veri.</p>
+      <span>Apri il portfolio AI</span>
+    </a>
+  </nav>
+  <footer class="links">
+    <a href="mailto:sofia.losardo@gmail.com">sofia.losardo@gmail.com</a>
+    <a href="https://www.linkedin.com/in/sofia-lo-sardo">LinkedIn</a>
+    <a href="https://github.com/sofials">GitHub</a>
+  </footer>
+</div>
+<script>
+// Seta viola: fasci di linee chiare che ondeggiano lentamente, come il banner del profilo.
+(() => {
+  const cv = document.getElementById("silk"), ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, dpr;
+  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
+  size(); addEventListener("resize", size);
+  function frame(t) {
+    t *= 0.00012;
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#2A14A0"); g.addColorStop(0.55, "#3E22C9"); g.addColorStop(1, "#1C0B66");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.globalCompositeOperation = "lighter";
+    const bands = 5, lines = 26;
+    for (let b = 0; b < bands; b++) {
+      const yb = H * (0.12 + b * 0.2), amp = H * (0.12 + 0.05 * Math.sin(b * 1.7)), ph = b * 2.1;
+      for (let l = 0; l < lines; l++) {
+        const off = (l - lines / 2) * 3 * dpr;
+        ctx.beginPath();
+        for (let x = -20; x <= W + 20; x += 14 * dpr) {
+          const u = x / W;
+          const y = yb + off * (1 + 0.8 * Math.sin(u * 5 + t * 3 + ph))
+                  + amp * Math.sin(u * 3.1 + t * 2 + ph)
+                  + amp * 0.45 * Math.sin(u * 7.3 - t * 3.3 + ph * 0.5);
+          x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+        }
+        const a = 0.05 + 0.05 * Math.sin(l * 0.5 + b);
+        ctx.strokeStyle = `rgba(214,206,255,${a.toFixed(3)})`;
+        ctx.lineWidth = 1.2 * dpr; ctx.stroke();
+      }
+    }
+    ctx.globalCompositeOperation = "source-over";
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
 </body>
 </html>

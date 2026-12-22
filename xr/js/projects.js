@@ -28,7 +28,7 @@ window.PROJECTS = [
     tags: ["vr", "audio", "art3d"],
     featured: true,
     accent: "#b79cff",
-    cover: "assets/projects/harmony-vr/cover.webp",
+    cover: "../assets/projects/harmony-vr/cover.webp",
     gallery: [],
     video: "",
     stack: ["Unity (URP)", "C#", "VFX Graph", "Shader Graph", "FFT + autocorrelation", "LASP", "XR Interaction Toolkit", "Meta Quest"],
@@ -93,100 +93,6 @@ window.PROJECTS = [
   },
 
   {
-    id: "gestural-canvas",
-    title: "Gestural Canvas",
-    file: "gestural_canvas.cv",
-    year: "2026",
-    tags: ["cv", "art3d"],
-    featured: true,
-    accent: "#7fd6c2",
-    cover: "assets/projects/gestural-canvas/cover.webp",
-    gallery: [],
-    videos: [
-      { src: "assets/projects/gestural-canvas/demo.mp4", poster: "assets/projects/gestural-canvas/demo-poster.webp", ratio: "1280 / 600" }
-    ],
-    video: "",
-    stack: ["MediaPipe Hands", "scikit-learn (Random Forest)", "m2cgen", "JavaScript + MediaPipe Tasks Vision", "Unity 6 (URP, C#)", "OSC/UDP", "GitHub Pages"],
-    links: [
-      { label: { it: "Prova la demo online", en: "Try the live demo" }, url: "https://sofials.github.io/gestural-canvas/" }
-    ],
-    it: {
-      tagline: "Un ambiente generativo che si disegna e si controlla a gesti, nel browser.",
-      context: "Progetto personale · gira interamente nel browser",
-      role: "Progetto in autonomia — percezione, ML, motore generativo, deploy",
-      concept: [
-        "Un ambiente generativo controllato solo a gesti, con composizioni ispirate a Kandinsky. Disegni nell'aria e il tratto viene riconosciuto e trasformato in geometria. Un pinch attira le particelle, un pugno le fa esplodere.",
-        "L'obiettivo non era solo riconoscere cinque gesti, ma costruire un sistema di percezione in tempo reale robusto sia in locale sia online, senza che nessun frame video lasci il dispositivo."
-      ],
-      did: [
-        "Pipeline di percezione: 21 landmark MediaPipe, normalizzati rispetto a polso e scala",
-        "Classificatore Random Forest (200 alberi, mirror augmentation): 99% di accuracy sul test set",
-        "Stabilizzazione temporale (EMA, voto di maggioranza, isteresi) e riconoscimento della forma disegnata",
-        "Export del modello in JavaScript puro (m2cgen) e build Unity WebGL pilotata dal browser"
-      ],
-      hood: {
-        intro: "Cinque passaggi: percezione → classificazione → stabilità → forma → deploy.",
-        steps: [
-          { t: "Percezione", d: "MediaPipe Hands riduce ogni frame a 21 landmark 3D. Polso come origine, scala sulla distanza polso–medio: invariante alla distanza dalla camera." },
-          { t: "Classificazione", d: "Random Forest su landmark normalizzati, con soglia di confidenza a 0.7. Cinque gesti scelti per la massima separabilità geometrica." },
-          { t: "Stabilità", d: "EMA su tutti i 21 punti, voto 6/8 frame, isteresi asimmetrica: un frame sbagliato non spezza più il tratto." },
-          { t: "Forma", d: "Ramer-Douglas-Peucker sul tratto, conteggio degli angoli, circolarità isoperimetrica → triangolo, rettangolo o cerchio." },
-          { t: "Deploy", d: "Modello esportato in JS (~0,5 MB gzip) e Unity WebGL via SendMessage: stessa logica in locale (OSC) e online." }
-        ],
-        table: {
-          caption: "Riconoscere il dito puntato: dalle regole al machine learning",
-          head: ["Tentativo", "Risultato"],
-          rows: [
-            ["Regola su distanza dal polso", "Instabile, troppo sensibile al rumore"],
-            ["Angolo articolazione in 3D", "Ancora instabile: la z stimata da webcam è rumorosa"],
-            ["Solo x,y (z esclusa)", "Migliora, ma non basta"],
-            ["Isteresi + EMA sulle soglie", "Regge, ma compaiono falsi 'mano aperta'"],
-            ["Nuovo vocabolario + ML puro", "99% accuracy, stabile in uso reale"]
-          ]
-        },
-        lesson: "Le regole geometriche sono ottime per gesti netti. Per quelli ambigui vince un classificatore addestrato sui dati reali. La decisione più importante del progetto è stata capire quando smettere di scrivere euristiche."
-      }
-    },
-    en: {
-      tagline: "A generative environment you draw and control with gestures, in the browser.",
-      context: "Personal project · runs entirely in the browser",
-      role: "Solo project — perception, ML, generative engine, deployment",
-      concept: [
-        "A generative environment controlled only by gestures, with Kandinsky-inspired compositions. You draw in the air and the stroke is recognised and turned into geometry. A pinch attracts particles, a fist makes them explode.",
-        "The goal wasn't just recognising five gestures, but building a real-time perception system robust both locally and online, without any video frame leaving the device."
-      ],
-      did: [
-        "Perception pipeline: 21 MediaPipe landmarks, normalised to wrist and scale",
-        "Random Forest classifier (200 trees, mirror augmentation): 99% accuracy on the test set",
-        "Temporal stabilisation (EMA, majority vote, hysteresis) and shape recognition of the drawn stroke",
-        "Model exported to plain JavaScript (m2cgen) and a Unity WebGL build driven by the browser"
-      ],
-      hood: {
-        intro: "Five steps: perception → classification → stability → shape → deploy.",
-        steps: [
-          { t: "Perception", d: "MediaPipe Hands turns each frame into 21 3D landmarks. Wrist as origin, scale by wrist–middle distance: invariant to camera distance." },
-          { t: "Classification", d: "Random Forest on normalised landmarks with a 0.7 confidence threshold. Five gestures chosen for maximum geometric separability." },
-          { t: "Stability", d: "EMA on all 21 points, 6/8-frame vote, asymmetric hysteresis: a single bad frame no longer breaks the stroke." },
-          { t: "Shape", d: "Ramer-Douglas-Peucker on the stroke, corner count, isoperimetric circularity → triangle, rectangle or circle." },
-          { t: "Deploy", d: "Model exported to JS (~0.5 MB gzipped) and Unity WebGL via SendMessage: same logic locally (OSC) and online." }
-        ],
-        table: {
-          caption: "Recognising the pointing finger: from rules to machine learning",
-          head: ["Attempt", "Result"],
-          rows: [
-            ["Wrist-distance rule", "Unstable, too noise-sensitive"],
-            ["3D joint angle", "Still unstable: webcam-estimated z is noisy"],
-            ["x,y only (z dropped)", "Better, not enough"],
-            ["Hysteresis + EMA on thresholds", "Holds, but false 'open palm' appears"],
-            ["New vocabulary + pure ML", "99% accuracy, stable in real use"]
-          ]
-        },
-        lesson: "Geometric rules are great for clear-cut gestures. For ambiguous ones a classifier trained on real data wins. The key decision was knowing when to stop hand-writing heuristics."
-      }
-    }
-  },
-
-  {
     id: "resonance",
     title: "Resonance",
     file: "resonance.void",
@@ -194,11 +100,11 @@ window.PROJECTS = [
     tags: ["vr", "audio", "art3d"],
     featured: false,
     accent: "#ff9fb8",
-    cover: "assets/projects/resonance/cover.webp",
-    gallery: ["assets/projects/resonance/shot-1.webp", "assets/projects/resonance/shot-2.webp"],
+    cover: "../assets/projects/resonance/cover.webp",
+    gallery: ["../assets/projects/resonance/shot-1.webp", "../assets/projects/resonance/shot-2.webp"],
     videos: [
-      { src: "assets/projects/resonance/resonance1.mp4", poster: "assets/projects/resonance/resonance1-poster.webp", ratio: "2 / 1" },
-      { src: "assets/projects/resonance/resonance2.mp4", poster: "assets/projects/resonance/resonance2-poster.webp", ratio: "2 / 1" }
+      { src: "../assets/projects/resonance/resonance1.mp4", poster: "../assets/projects/resonance/resonance1-poster.webp", ratio: "2 / 1" },
+      { src: "../assets/projects/resonance/resonance2.mp4", poster: "../assets/projects/resonance/resonance2-poster.webp", ratio: "2 / 1" }
     ],
     video: "",
     stack: ["Unity (URP)", "C#", "Shader Graph", "RMS / zero-crossing / onset detection", "Perlin noise", "OpenXR", "Meta Quest 3S"],
@@ -259,9 +165,9 @@ window.PROJECTS = [
     tags: ["animation", "art3d"],
     featured: false,
     accent: "#f3b7d3",
-    cover: "assets/projects/tempio-infinito/cover.webp",
+    cover: "../assets/projects/tempio-infinito/cover.webp",
     gallery: [],
-    video: "assets/projects/tempio-infinito/anim.mp4",
+    video: "../assets/projects/tempio-infinito/anim.mp4",
     stack: ["Blender"],
     links: [],
     it: {
@@ -298,9 +204,9 @@ window.PROJECTS = [
     tags: ["animation", "art3d"],
     featured: false,
     accent: "#c35fd6",
-    cover: "assets/projects/sogno-hokusai/cover.webp",
+    cover: "../assets/projects/sogno-hokusai/cover.webp",
     gallery: [],
-    video: "assets/projects/sogno-hokusai/anim.mp4",
+    video: "../assets/projects/sogno-hokusai/anim.mp4",
     stack: ["Blender"],
     links: [],
     it: {
@@ -337,7 +243,7 @@ window.PROJECTS = [
     tags: ["ar", "installation"],
     featured: false,
     accent: "#ffc98a",
-    cover: "assets/projects/three-timelines/cover.webp",
+    cover: "../assets/projects/three-timelines/cover.webp",
     gallery: [],
     video: "",
     stack: ["WebAR", "MindAR.js", "A-Frame", "PWA"],
@@ -377,10 +283,10 @@ window.PROJECTS = [
     title: "It Reminded Me of You",
     file: "postcards.live",
     year: "2025/26",
-    tags: ["cv", "installation"],
+    tags: ["installation"],
     featured: false,
     accent: "#9fc3ff",
-    cover: "assets/projects/it-reminded-me-of-you/cover.webp",
+    cover: "../assets/projects/it-reminded-me-of-you/cover.webp",
     gallery: [],
     video: "",
     stack: ["Firebase", "TouchDesigner", "MediaPipe", "Depth-sensing camera", "Vercel", "Node.js"],
@@ -441,8 +347,8 @@ window.PROJECTS = [
     tags: ["audio", "art3d"],
     featured: false,
     accent: "#ff8fd8",
-    cover: "assets/projects/pulse/cover.webp",
-    gallery: ["assets/projects/pulse/shot-1.webp", "assets/projects/pulse/shot-2.webp"],
+    cover: "../assets/projects/pulse/cover.webp",
+    gallery: ["../assets/projects/pulse/shot-1.webp", "../assets/projects/pulse/shot-2.webp"],
     videos: [
       { embed: "https://drive.google.com/file/d/1mklHcqlZsuB0Z1Ag5SVao8F58DV0arzx/preview" },
       { embed: "https://drive.google.com/file/d/1d8LAgWUN2O3up8LNba4_gZbk9gkOAGQI/preview" }
@@ -504,10 +410,10 @@ window.PROJECTS = [
     tags: ["vr", "game"],
     featured: false,
     accent: "#a6e3a1",
-    cover: "assets/projects/claudio/cover.webp",
+    cover: "../assets/projects/claudio/cover.webp",
     gallery: [],
     videos: [
-      { src: "assets/projects/claudio/gameplay.mp4", poster: "assets/projects/claudio/gameplay-poster.webp" }
+      { src: "../assets/projects/claudio/gameplay.mp4", poster: "../assets/projects/claudio/gameplay-poster.webp" }
     ],
     video: "",
     stack: ["Unity", "C#", "XR Interaction Toolkit", "Meta Quest"],
@@ -556,8 +462,8 @@ window.PROJECTS = [
     tags: ["game", "art3d"],
     featured: false,
     accent: "#8fd3ff",
-    cover: "assets/projects/shorekeepers/cover.webp",
-    gallery: ["assets/projects/shorekeepers/shot-1.webp", "assets/projects/shorekeepers/shot-2.webp", "assets/projects/shorekeepers/shot-3.webp", "assets/projects/shorekeepers/shot-4.webp"],
+    cover: "../assets/projects/shorekeepers/cover.webp",
+    gallery: ["../assets/projects/shorekeepers/shot-1.webp", "../assets/projects/shorekeepers/shot-2.webp", "../assets/projects/shorekeepers/shot-3.webp", "../assets/projects/shorekeepers/shot-4.webp"],
     video: "",
     stack: ["Unity", "C#", "Blender", "Substance Painter"],
     links: [
@@ -603,7 +509,7 @@ window.PROJECTS = [
     tags: ["game", "art3d"],
     featured: false,
     accent: "#c3a6ff",
-    cover: "assets/projects/bed-time/cover.webp",
+    cover: "../assets/projects/bed-time/cover.webp",
     gallery: [],
     video: "https://www.youtube.com/embed/eeDH5aBAOt4",
     stack: ["Unity", "C#", "VFX Graph", "Timeline", "Cinemachine"],
@@ -639,90 +545,4 @@ window.PROJECTS = [
   },
 
   /* ---------- LAB ---------- */
-  {
-    id: "ar-markerless",
-    lab: true,
-    title: "AR Markerless, from scratch",
-    file: "ar_pipeline.py",
-    year: "2026",
-    tags: ["cv", "ar"],
-    accent: "#7fe0ff",
-    cover: "assets/projects/ar-markerless/cover.webp",
-    gallery: [],
-    videos: [
-      { src: "assets/projects/ar-markerless/wireframe.mp4", poster: "assets/projects/ar-markerless/wireframe-poster.webp", ratio: "1280 / 688" },
-      { src: "assets/projects/ar-markerless/pyrender.mp4", poster: "assets/projects/ar-markerless/pyrender-poster.webp", ratio: "1280 / 702" }
-    ],
-    video: "",
-    stack: ["Python", "OpenCV (ORB, BFMatcher, RANSAC, solvePnP)", "NumPy", "trimesh", "pyrender"],
-    links: [],
-    it: {
-      tagline: "La pipeline di un'AR markerless ricostruita da zero in Python e OpenCV.",
-      context: "Lab · ricerca personale in computer vision",
-      role: "Progetto in autonomia",
-      concept: [
-        "Ogni app AR markerless, che sia MindAR, ARKit o ARCore, risolve lo stesso problema: riconoscere un'immagine nel mondo reale e agganciarci un contenuto 3D mentre la camera si muove.",
-        "Dopo averla usata a livello applicativo, ho voluto vedere cosa c'è sotto: ho riscritto in Python e OpenCV tutta la pipeline, dal riconoscimento dei punti fino a una mesh 3D con texture e luce ancorata al foglio."
-      ],
-      did: [
-        "Pipeline completa detect → match → pose → render → stabilizza",
-        "Bridge tra camera reale e camera virtuale (OpenCV ↔ OpenGL)",
-        "Test empirici sui limiti: rotazione, foreshortening, illuminazione"
-      ],
-      hood: {
-        intro: "Cinque passaggi, ripetuti a ogni frame della webcam.",
-        steps: [
-          { t: "Detect", d: "ORB trova i punti caratteristici del target e del frame. È veloce e senza licenza, adatto al tempo reale." },
-          { t: "Match", d: "BFMatcher con distanza di Hamming (i descrittori sono binari) e cross-check per scartare i falsi positivi." },
-          { t: "Pose", d: "Omografia + RANSAC per tenere solo i match coerenti, poi solvePnP per la posa 3D della camera." },
-          { t: "Render", d: "Prima un wireframe proiettato, poi una mesh PBR con pyrender. Stessi intrinseci e conversione degli assi OpenCV → OpenGL." },
-          { t: "Stabilizza", d: "EMA su rvec/tvec (α = 0.3). Funziona per piccole oscillazioni, mentre per rotazioni ampie servirebbe SLERP." }
-        ],
-        table: {
-          caption: "Il limite principale: rotazione e cambi di luce",
-          head: ["Tentativo", "Risultato"],
-          rows: [
-            ["CLAHE + più feature", "Miglioramento marginale"],
-            ["Normalizzazione dell'illuminazione", "Peggioramento: statistiche diverse tra target e frame"],
-            ["Ritorno a CLAHE", "Baseline stabile, limite fisico in luce estrema"]
-          ]
-        },
-        lesson: "Con ombre forti l'informazione non c'è più nei pixel e nessun filtro la recupera. Il passo naturale successivo è il tracking multi-frame (optical flow, visual odometry / SLAM)."
-      }
-    },
-    en: {
-      tagline: "A markerless AR pipeline rebuilt from scratch in Python and OpenCV.",
-      context: "Lab · personal computer vision research",
-      role: "Solo project",
-      concept: [
-        "Every markerless AR app, whether MindAR, ARKit or ARCore, solves the same problem: recognise an image in the real world and anchor 3D content to it while the camera moves.",
-        "After using it at application level, I wanted to see what's underneath. I rewrote the whole pipeline in Python and OpenCV, from keypoint detection to a textured, lit 3D mesh anchored to the page."
-      ],
-      did: [
-        "Full pipeline detect → match → pose → render → stabilise",
-        "Bridge between real and virtual camera (OpenCV ↔ OpenGL)",
-        "Empirical tests on the limits: rotation, foreshortening, lighting"
-      ],
-      hood: {
-        intro: "Five steps, repeated on every webcam frame.",
-        steps: [
-          { t: "Detect", d: "ORB finds keypoints in the target and the frame. It's fast and licence-free, good for real time." },
-          { t: "Match", d: "BFMatcher with Hamming distance (binary descriptors) and cross-check to drop false positives." },
-          { t: "Pose", d: "Homography + RANSAC to keep only consistent matches, then solvePnP for the 3D camera pose." },
-          { t: "Render", d: "First a projected wireframe, then a PBR mesh with pyrender. Same intrinsics, OpenCV → OpenGL axis conversion." },
-          { t: "Stabilise", d: "EMA on rvec/tvec (α = 0.3). Works for small jitter; large rotations would need SLERP." }
-        ],
-        table: {
-          caption: "Main limitation: rotation and lighting changes",
-          head: ["Attempt", "Result"],
-          rows: [
-            ["CLAHE + more features", "Marginal improvement"],
-            ["Illumination normalisation", "Worse: different statistics between target and frame"],
-            ["Back to CLAHE", "Stable baseline, physical limit in extreme light"]
-          ]
-        },
-        lesson: "With hard shadows the information is simply gone from the pixels and no filter brings it back. The natural next step is multi-frame tracking (optical flow, visual odometry / SLAM)."
-      }
-    }
-  }
 ];

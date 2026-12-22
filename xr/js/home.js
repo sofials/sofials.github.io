@@ -46,6 +46,7 @@
   }
 
   function renderLab() {
+    if (!document.getElementById("lab-list")) return;
     document.getElementById("lab-list").innerHTML = PROJECTS.filter(p => p.lab).map(p => {
       const L = p[LANG];
       const steps = (L.hood && L.hood.steps || []).map((s, i) => `<li><span class="mono">0${i + 1}</span>${esc(s.t)}</li>`).join("");
