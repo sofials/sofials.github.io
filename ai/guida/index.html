@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Guida AI sul posto · demo</title>
+<style>
+  :root { --bg:#0f1720; --card:#ffffffee; --ink:#14202b; --muted:#5b6875; --accent:#1F3864; --ok:#2f7d4a; --warn:#a35a1f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:10px 14px; color:#fff; }
+  header h1 { font-size:16px; margin:0; font-weight:600; }
+  header button { background:none; border:1px solid #ffffff55; color:#fff; border-radius:8px; padding:6px 10px; }
+  #stage { position:relative; max-width:720px; margin:0 auto; background:#000; aspect-ratio:3/4; overflow:hidden; }
+  #stage video, #stage img { width:100%; height:100%; object-fit:cover; display:block; }
+  #placeholder { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#9fb0c0; text-align:center; padding:24px; }
+  #card { position:absolute; left:12px; right:12px; bottom:12px; background:var(--card); border-radius:14px; padding:12px 14px;
+          box-shadow:0 8px 24px #0006; max-height:55%; overflow:auto; display:none; }
+  #card h2 { margin:0 0 4px; font-size:18px; }
+  #card .meta { font-size:12px; color:var(--muted); margin-bottom:8px; }
+  .msg { margin:8px 0; }
+  .msg.q { color:var(--muted); font-style:italic; }
+  .src { font-size:12px; color:var(--muted); }
+  .src a { color:var(--accent); }
+  #controls { max-width:720px; margin:0 auto; padding:12px; display:grid; gap:8px; }
+  .row { display:flex; gap:8px; }
+  .row > * { flex:1; }
+  button.primary { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:12px; font-size:16px; }
+  button.secondary { background:#22303d; color:#fff; border:0; border-radius:10px; padding:12px; font-size:15px; }
+  input, select { width:100%; padding:11px; border-radius:10px; border:1px solid #33424f; background:#17222c; color:#fff; font-size:15px; }
+  #status { color:#9fb0c0; font-size:13px; min-height:18px; }
+  dialog { border:0; border-radius:14px; max-width:420px; width:92%; }
+  dialog label { display:block; font-size:13px; color:var(--muted); margin:10px 0 4px; }
+  dialog input, dialog select { background:#fff; color:var(--ink); border:1px solid #ccd; }
+  dialog p { font-size:13px; color:var(--muted); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Guida AI sul posto · Torino (demo)</h1>
+  <button id="btnSettings">Impostazioni</button>
+</header>
+
+<div id="stage">
+  <video id="video" playsinline muted class="hidden"></video>
+  <img id="still" class="hidden" alt="foto scattata">
+  <div id="placeholder">Avvia la fotocamera o carica una foto di un luogo di Torino.</div>
+  <div id="card"></div>
+</div>
+
+<div id="controls">
+  <div class="row">
+    <button class="secondary" id="btnCam">Avvia fotocamera</button>
+    <button class="secondary" id="btnUpload">Carica foto</button>
+    <input type="file" id="file" accept="image/*" capture="environment" class="hidden">
+  </div>
+  <button class="primary" id="btnRecognize">Cos'è questo?</button>
+  <div class="row">
+    <input id="question" placeholder="Fai una domanda sul luogo…" autocomplete="off">
+    <button class="secondary" id="btnAsk" style="flex:0 0 90px">Chiedi</button>
+  </div>
+  <select id="manualPlace"><option value="">…oppure scegli il luogo a mano</option></select>
+  <div id="status"></div>
+</div>
+
+<dialog id="settings">
+  <h3 style="margin-top:0">Impostazioni</h3>
+  <label for="apiKey">Chiave API Gemini</label>
+  <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off">
+  <label for="model">Modello</label>
+  <input id="model" value="gemini-2.5-flash">
+  <p>La chiave resta solo in questo browser e viene inviata solo a Google. Senza chiave la demo funziona in modalità
+     "senza AI": scegli il luogo a mano e vedi i passaggi della guida trovati per la tua domanda.</p>
+  <div class="row"><button class="secondary" id="btnClose">Chiudi</button><button class="primary" id="btnSave">Salva</button></div>
+</dialog>
+
+<script src="rag.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d = "") { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+let PLACES = [], INDEX = null, current = null, lastImage = null, stream = null;
+
+function status(t) { $("status").textContent = t || ""; }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function apiKey() { return store.get("gemini_key"); }
+function modelName() { return store.get("gemini_model", "gemini-2.5-flash"); }
+
+// ---------- base di conoscenza ----------
+fetch("places.json").then(r => r.json()).then(data => {
+  PLACES = data.places;
+  INDEX = buildIndex(PLACES);
+  for (const p of PLACES) $("manualPlace").add(new Option(p.name, p.id));
+}).catch(() => status("Non riesco a leggere places.json: apri la pagina da un server (vedi README), non con doppio clic."));
+
+// ---------- fotocamera e foto ----------
+$("btnCam").onclick = async () => {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false });
+    $("video").srcObject = stream; await $("video").play();
+    $("video").classList.remove("hidden"); $("still").classList.add("hidden"); $("placeholder").classList.add("hidden");
+  } catch (e) { status("Fotocamera non disponibile: " + e.message + ". Puoi caricare una foto."); }
+};
+$("btnUpload").onclick = () => $("file").click();
+$("file").onchange = () => {
+  const f = $("file").files[0]; if (!f) return;
+  const url = URL.createObjectURL(f);
+  $("still").src = url; $("still").classList.remove("hidden"); $("video").classList.add("hidden"); $("placeholder").classList.add("hidden");
+  $("still").onload = () => { lastImage = frameToJpeg($("still")); };
+};
+
+function frameToJpeg(el, maxSide = 768) {
+  const w = el.videoWidth || el.naturalWidth, h = el.videoHeight || el.naturalHeight;
+  const s = Math.min(1, maxSide / Math.max(w, h));
+  const c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+  c.getContext("2d").drawImage(el, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", 0.85).split(",")[1];
+}
+
+// ---------- chiamata al modello ----------
+async function gemini(parts, json = false) {
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName())}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey() },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts }],
+      generationConfig: { temperature: 0.2, ...(json ? { responseMimeType: "application/json" } : {}) },
+    }),
+  });
+  if (!res.ok) throw new Error(`API ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  const data = await res.json();
+  return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+}
+
+// ---------- 1. riconoscimento del luogo ----------
+$("btnRecognize").onclick = async () => {
+  if (!apiKey()) { status("Serve una chiave API (Impostazioni), oppure scegli il luogo a mano."); return; }
+  const src = !$("video").classList.contains("hidden") ? $("video") : (!$("still").classList.contains("hidden") ? $("still") : null);
+  if (!src) { status("Prima avvia la fotocamera o carica una foto."); return; }
+  lastImage = frameToJpeg(src);
+  status("Riconosco il luogo…");
+  const list = PLACES.map(p => `- id "${p.id}": ${p.name} (${p.visual_hint})`).join("\n");
+  const prompt = `Sei il modulo di riconoscimento di una guida turistica di Torino. Questi sono gli unici luoghi della guida:\n${list}\n\n` +
+    `Guarda la foto e dimmi quale luogo è. Se non è nessuno di questi o non sei sicuro, usa null. ` +
+    `Rispondi solo in JSON: {"place_id": string|null, "confidence": numero tra 0 e 1, "reason": "max 12 parole in italiano"}`;
+  try {
+    const out = JSON.parse(await gemini([{ text: prompt }, { inline_data: { mime_type: "image/jpeg", data: lastImage } }], true));
+    const place = PLACES.find(p => p.id === out.place_id);
+    if (!place || out.confidence < 0.5) {
+      showCard(null, `Non riconosco questo luogo tra quelli della guida${out.reason ? " (" + esc(out.reason) + ")" : ""}.`);
+      status(""); return;
+    }
+    current = place; $("manualPlace").value = place.id;
+    showCard(place, "", `riconosciuto · confidenza ${(out.confidence * 100).toFixed(0)}% · ${esc(out.reason || "")}`);
+    await ask("Raccontami in breve cos'è questo luogo.");
+  } catch (e) { status("Errore: " + e.message); }
+};
+
+$("manualPlace").onchange = () => {
+  current = PLACES.find(p => p.id === $("manualPlace").value) || null;
+  if (current) { showCard(current, "", "scelto a mano"); ask("Raccontami in breve cos'è questo luogo."); }
+};
+
+// ---------- 2. domande con RAG ----------
+$("btnAsk").onclick = () => { const q = $("question").value.trim(); if (q) { $("question").value = ""; ask(q); } };
+$("question").onkeydown = e => { if (e.key === "Enter") $("btnAsk").click(); };
+
+async function ask(q) {
+  if (!current) { status("Prima fai riconoscere un luogo o sceglilo a mano."); return; }
+  const passages = search(INDEX, q, { placeId: current.id, k: 6 });
+  addMsg(`<div class="msg q">${esc(q)}</div>`);
+  const cite = `<div class="src">Fonte: <a href="${current.source}" target="_blank" rel="noopener">${esc(current.source.replace("https://", ""))}</a></div>`;
+  if (!apiKey()) {
+    addMsg(`<div class="msg">${passages.slice(0, 2).map(p => esc(p.text)).join(" ")}</div>${cite}`);
+    return;
+  }
+  status("Rispondo…");
+  const ctx = passages.map((p, i) => `[${i + 1}] ${p.text}`).join("\n");
+  const prompt = `Sei una guida turistica davanti a "${current.name}". Rispondi in italiano, in massimo 3 frasi semplici, ` +
+    `usando SOLO le informazioni dei passaggi qui sotto. Se la risposta non c'è, di' "Nella guida non ho questa informazione." ` +
+    `e non inventare.\n\nPassaggi:\n${ctx}\n\nDomanda del visitatore: ${q}`;
+  try {
+    const a = await gemini([{ text: prompt }]);
+    addMsg(`<div class="msg">${esc(a.trim())}</div>${cite}`);
+    status("");
+  } catch (e) { status("Errore: " + e.message); }
+}
+
+// ---------- scheda sovrapposta alla fotocamera ----------
+function showCard(place, text, meta = "") {
+  $("card").style.display = "block";
+  $("card").innerHTML = place
+    ? `<h2>${esc(place.name)}</h2><div class="meta">${meta}</div><div id="log"></div>`
+    : `<div class="msg">${text}</div>`;
+}
+function addMsg(html) { const log = $("log"); if (log) { log.insertAdjacentHTML("beforeend", html); $("card").scrollTop = 1e6; } }
+
+// ---------- impostazioni ----------
+$("btnSettings").onclick = () => { $("apiKey").value = apiKey(); $("model").value = modelName(); $("settings").showModal(); };
+$("btnClose").onclick = () => $("settings").close();
+$("btnSave").onclick = () => { store.set("gemini_key", $("apiKey").value.trim()); store.set("gemini_model", $("model").value.trim() || "gemini-2.5-flash"); $("settings").close(); status("Impostazioni salvate."); };
+</script>
+</body>
+</html>

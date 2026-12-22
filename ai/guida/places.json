@@ -1,0 +1,62 @@
+{
+  "_nota": "Contenuti di esempio presi da Wikipedia (link in 'source'). Verificali prima di pubblicare la demo.",
+  "places": [
+    {
+      "id": "mole",
+      "name": "Mole Antonelliana",
+      "visual_hint": "edificio con cupola molto alta e stretta e una lunga guglia appuntita, simbolo di Torino",
+      "source": "https://it.wikipedia.org/wiki/Mole_Antonelliana",
+      "chunks": [
+        "La Mole Antonelliana prende il nome dall'architetto Alessandro Antonelli, che la progettò. I lavori iniziarono nel 1863.",
+        "In origine l'edificio doveva essere la sinagoga della comunità ebraica di Torino; in seguito fu acquistato dal Comune.",
+        "La costruzione fu completata nel 1889. Con la guglia la Mole supera i 160 metri di altezza.",
+        "Dal 2000 la Mole ospita il Museo Nazionale del Cinema. Un ascensore panoramico porta al tempietto da cui si vede tutta la città."
+      ]
+    },
+    {
+      "id": "palazzo_madama",
+      "name": "Palazzo Madama",
+      "visual_hint": "palazzo in piazza Castello con una facciata barocca bianca e, sul retro, torri medievali in mattoni",
+      "source": "https://it.wikipedia.org/wiki/Palazzo_Madama_(Torino)",
+      "chunks": [
+        "Palazzo Madama si trova in piazza Castello e ingloba resti della porta romana orientale della città.",
+        "Nel Medioevo la porta fu trasformata in castello; per questo l'edificio ha ancora torri in mattoni.",
+        "La facciata barocca fu progettata da Filippo Juvarra nel Settecento.",
+        "Oggi ospita il Museo Civico d'Arte Antica."
+      ]
+    },
+    {
+      "id": "museo_egizio",
+      "name": "Museo Egizio",
+      "visual_hint": "ingresso del Palazzo dell'Accademia delle Scienze in via Accademia delle Scienze, insegne del museo, statue egizie all'interno",
+      "source": "https://it.wikipedia.org/wiki/Museo_egizio_(Torino)",
+      "chunks": [
+        "Il Museo Egizio di Torino fu fondato nel 1824.",
+        "È considerato il più antico museo al mondo dedicato interamente alla civiltà egizia.",
+        "Ha sede nel Palazzo dell'Accademia delle Scienze, in centro città."
+      ]
+    },
+    {
+      "id": "gran_madre",
+      "name": "Chiesa della Gran Madre di Dio",
+      "visual_hint": "chiesa neoclassica con colonnato e cupola sul modello del Pantheon, davanti al ponte sul Po",
+      "source": "https://it.wikipedia.org/wiki/Chiesa_della_Gran_Madre_di_Dio",
+      "chunks": [
+        "La Gran Madre di Dio è una chiesa neoclassica sulla riva destra del Po, di fronte a piazza Vittorio Veneto.",
+        "Fu costruita per celebrare il ritorno di re Vittorio Emanuele I a Torino nel 1814, dopo il periodo napoleonico.",
+        "L'edificio si ispira al Pantheon di Roma."
+      ]
+    },
+    {
+      "id": "piazza_san_carlo",
+      "name": "Piazza San Carlo",
+      "visual_hint": "grande piazza porticata con due chiese gemelle su un lato e una statua equestre al centro",
+      "source": "https://it.wikipedia.org/wiki/Piazza_San_Carlo",
+      "chunks": [
+        "Piazza San Carlo è una piazza barocca porticata nel centro di Torino.",
+        "Su un lato si affacciano due chiese quasi gemelle: Santa Cristina e San Carlo.",
+        "Al centro c'è il monumento equestre a Emanuele Filiberto di Savoia, opera di Carlo Marochetti, chiamato in piemontese 'caval 'd brons'."
+      ]
+    }
+  ]
+}
