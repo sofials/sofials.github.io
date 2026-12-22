@@ -3,101 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sofia Lo Sardo</title>
-<meta name="description" content="Sofia Lo Sardo, Ingegneria del Cinema e dei Media Digitali al Politecnico di Torino. Portfolio XR e portfolio di computer vision e AI.">
+<title>Sofia Lo Sardo, portfolio</title>
+<meta name="description" content="Sofia Lo Sardo, Ingegneria del Cinema e dei Media Digitali al Politecnico di Torino. Portfolio XR e portfolio di AI e computer vision.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
-  /* Il viola a onde del banner LinkedIn come fondo vivo; le due porte prendono ciascuna il carattere del proprio portfolio. */
-  :root { --violet:#3A1FC1; --violet-deep:#24107E; --lav:#D9D1FF; --white:#FFFFFF; --red:#A3170C; --cream:#FFF8E2; --xr-bg:#0E0C1A; }
+  /* Una pagina di copertina: parola enorme, firma rossa che la attraversa, e le due strade. */
+  :root { --bg:#E7E6E3; --ink:#1F1F1F; --red:#E5332A; --muted:#55534F; }
   * { box-sizing:border-box; }
   html, body { height:100%; }
-  body { margin:0; background:var(--violet-deep); color:var(--white); font:16px/1.5 "Space Grotesk", system-ui, sans-serif; }
-  a { color:inherit; }
-  :focus-visible { outline:3px solid var(--white); outline-offset:4px; }
-  #silk { position:fixed; inset:0; width:100%; height:100%; display:block; }
-  .page { position:relative; min-height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:56px 22px 32px; gap:40px; }
-  .me { text-align:center; }
-  .me img { width:140px; height:140px; border-radius:50%; border:4px solid var(--white); object-fit:cover; display:block; margin:0 auto 18px; }
-  .me h1 { font:400 clamp(48px, 9vw, 84px)/1 "Instrument Serif", Georgia, serif; margin:0; }
-  .me p { margin:10px 0 0; font-size:17px; color:var(--lav); }
-  .doors { display:grid; grid-template-columns:1fr 1fr; gap:16px; width:min(920px, 100%); }
-  .door { display:flex; flex-direction:column; justify-content:space-between; min-height:250px; padding:26px 26px 22px; text-decoration:none; border-radius:4px; transition:transform .2s; }
-  .door:hover { transform:translateY(-4px); }
-  .door p { margin:0; font-size:16px; max-width:30ch; }
-  .door span { font-size:15px; text-decoration:underline; text-underline-offset:4px; }
-  .door.xr { background:var(--xr-bg); color:var(--white); }
-  .door.xr b { font:italic 400 clamp(60px, 8vw, 96px)/.95 "Instrument Serif", Georgia, serif; }
-  .door.ai { background:var(--red); color:var(--cream); }
-  .door.ai b { font:400 clamp(60px, 8vw, 96px)/.95 Anton, "Arial Narrow", sans-serif; text-transform:uppercase; }
-  .links { display:flex; gap:22px; flex-wrap:wrap; justify-content:center; font-size:15px; }
-  @media (max-width:680px) { .doors { grid-template-columns:1fr; } .door { min-height:190px; } }
-  @media (prefers-reduced-motion:reduce) { .door { transition:none; } }
+  body { margin:0; overflow-x:hidden; background:var(--bg); color:var(--ink); font:500 15px/1.5 Montserrat, system-ui, sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:2px solid var(--red); outline-offset:4px; }
+  .page { min-height:100%; display:grid; grid-template-rows:auto 1fr auto auto; padding:36px 5vw 32px; gap:24px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .top b { font-weight:800; font-size:16px; }
+  .top span { font-size:14px; }
+
+  .cover { position:relative; display:grid; place-items:center; min-width:0; }
+  .word { font:900 clamp(72px, 19.5vw, 320px)/.8 Montserrat, sans-serif; letter-spacing:-.05em; margin:0; }
+  .sign { position:absolute; left:50%; top:50%; transform:translate(-46%, -44%) rotate(-9deg); margin:0;
+          font:400 clamp(54px, 11vw, 170px)/1 "Mrs Saint Delafield", cursive; color:var(--red); white-space:nowrap; pointer-events:none; }
+
+  .doors { display:grid; grid-template-columns:1fr 1fr; gap:4vw; }
+  .door { display:grid; grid-template-columns:auto 1fr; gap:6px 20px; align-items:end; padding-top:18px; border-top:2px solid var(--ink); }
+  .door b { font:900 clamp(56px, 8vw, 112px)/.85 Montserrat, sans-serif; letter-spacing:-.04em; grid-row:span 2; transition:color .15s; }
+  .door p { margin:0; max-width:34ch; color:var(--muted); }
+  .door span { font-weight:600; }
+  .door span::after { content:""; display:inline-block; width:26px; height:1.5px; background:currentColor; margin-left:10px; vertical-align:middle; transition:width .15s; }
+  .door:hover b, .door:focus-visible b { color:var(--red); }
+  .door:hover span::after { width:40px; }
+
+  .bottom { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px 24px; font-size:14px; }
+  .bottom a:hover { color:var(--red); }
+  @media (max-width:720px) {
+    .page { padding:24px 20px; }
+    .doors { grid-template-columns:1fr; gap:22px; }
+    .bottom { justify-content:flex-start; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
-<canvas id="silk" aria-hidden="true"></canvas>
 <div class="page">
-  <header class="me">
-    <img src="assets/sofia-ritratto.webp" alt="Sofia Lo Sardo">
-    <h1>Sofia Lo Sardo</h1>
-    <p>Ingegneria del Cinema e dei Media Digitali, Politecnico di Torino</p>
+  <header class="top">
+    <b>Sofia Lo Sardo</b>
+    <span>Politecnico di Torino</span>
   </header>
+
+  <section class="cover" aria-label="Portfolio di Sofia Lo Sardo">
+    <p class="word" aria-hidden="true">portfolio</p>
+    <p class="sign">Sofia Lo Sardo</p>
+  </section>
+
   <nav class="doors" aria-label="Scegli un portfolio">
-    <a class="door xr" href="xr/">
-      <b>XR</b>
-      <p>Realtà virtuale e aumentata, installazioni interattive, animazione e giochi.</p>
-      <span>Apri il portfolio XR</span>
-    </a>
-    <a class="door ai" href="ai/">
-      <b>AI</b>
-      <p>Computer vision, Vision-Language Model e agenti, provati su dati veri.</p>
-      <span>Apri il portfolio AI</span>
-    </a>
+    <a class="door" href="xr/"><b>xr</b><p>Realtà virtuale e aumentata, installazioni interattive, animazione e giochi.</p><span>Entra</span></a>
+    <a class="door" href="ai/"><b>ai</b><p>Computer vision, Vision-Language Model e agenti, provati su dati veri.</p><span>Entra</span></a>
   </nav>
-  <footer class="links">
+
+  <footer class="bottom">
+    <a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin.com/in/sofia-lo-sardo</a>
+    <a href="https://github.com/sofials">github.com/sofials</a>
+    <span>Ingegneria del Cinema e dei Media Digitali</span>
     <a href="mailto:sofia.losardo@gmail.com">sofia.losardo@gmail.com</a>
-    <a href="https://www.linkedin.com/in/sofia-lo-sardo">LinkedIn</a>
-    <a href="https://github.com/sofials">GitHub</a>
   </footer>
 </div>
-<script>
-// Seta viola: fasci di linee chiare che ondeggiano lentamente, come il banner del profilo.
-(() => {
-  const cv = document.getElementById("silk"), ctx = cv.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, dpr;
-  function size() { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.width = innerWidth * dpr; H = cv.height = innerHeight * dpr; }
-  size(); addEventListener("resize", size);
-  function frame(t) {
-    t *= 0.00012;
-    const g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, "#2A14A0"); g.addColorStop(0.55, "#3E22C9"); g.addColorStop(1, "#1C0B66");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter";
-    const bands = 5, lines = 26;
-    for (let b = 0; b < bands; b++) {
-      const yb = H * (0.12 + b * 0.2), amp = H * (0.12 + 0.05 * Math.sin(b * 1.7)), ph = b * 2.1;
-      for (let l = 0; l < lines; l++) {
-        const off = (l - lines / 2) * 3 * dpr;
-        ctx.beginPath();
-        for (let x = -20; x <= W + 20; x += 14 * dpr) {
-          const u = x / W;
-          const y = yb + off * (1 + 0.8 * Math.sin(u * 5 + t * 3 + ph))
-                  + amp * Math.sin(u * 3.1 + t * 2 + ph)
-                  + amp * 0.45 * Math.sin(u * 7.3 - t * 3.3 + ph * 0.5);
-          x < 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
-        }
-        const a = 0.05 + 0.05 * Math.sin(l * 0.5 + b);
-        ctx.strokeStyle = `rgba(214,206,255,${a.toFixed(3)})`;
-        ctx.lineWidth = 1.2 * dpr; ctx.stroke();
-      }
-    }
-    ctx.globalCompositeOperation = "source-over";
-    if (!still) requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
-})();
-</script>
 </body>
 </html>
