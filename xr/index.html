@@ -9,12 +9,12 @@
   <meta property="og:description" content="Mondi virtuali che ascoltano chi li abita.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=1795633523">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body class="home">
   <header class="nav">
-    <a class="nav-logo" href="../">sofia<span>.xr</span></a>
+    <a class="nav-logo" href="../">Sofia Lo Sardo</a>
     <nav class="nav-links">
       <a href="#work" data-i18n="nav.work">Progetti</a>
       <a href="../ai/">AI</a>
@@ -29,14 +29,10 @@
   <section class="hero" id="top">
     <video class="hero-video" playsinline muted preload="auto" aria-hidden="true"></video>
     <video class="hero-video" playsinline muted preload="none" aria-hidden="true"></video>
-    <div class="hero-content win">
-      <div class="win-bar"><span class="mono">~/home/sofia_lo_sardo/readme.txt</span><i></i><i></i><i></i></div>
-      <div class="hero-body">
-        <h1>Sofia <em>Lo&nbsp;Sardo</em></h1>
-        <p class="hero-role mono" data-i18n="hero.role">XR developer</p>
-        <p class="hero-line" data-i18n="hero.line"></p>
-        <a class="hero-cta" href="#work"><span data-i18n="hero.cta">entra</span> ↓</a>
-      </div>
+    <div class="hero-content">
+      <h1 class="hero-word">xr</h1>
+      <p class="hero-sign">Sofia Lo Sardo</p>
+      <p class="hero-line" data-i18n="hero.line"></p>
     </div>
     <div class="hero-hud mono">
       <a class="hero-now" href="#"><b>▶</b> <span></span> · Blender</a>
@@ -100,5 +96,9 @@
   <script src="js/common.js?v=1795633523"></script>
   <script src="js/home.js?v=1795633523"></script>
   <script src="js/hero.js?v=1795633523"></script>
+  <script>
+    // la barra diventa piena quando si esce dall'apertura
+    (() => { const n = document.querySelector(".nav"), f = () => n.classList.toggle("scrolled", scrollY > innerHeight - 90); addEventListener("scroll", f, { passive: true }); f(); })();
+  </script>
 </body>
 </html>
