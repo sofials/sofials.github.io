@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestural Canvas, Sofia Lo Sardo</title>
+<meta name="description" content="Un ambiente generativo che si disegna e si controlla a gesti, nel browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#A3170C; --cream:#FFF8E2; --paper:#FFFCF0; --ink:#1C1A17; --muted:#6A6257; --line:#E6DCC2; --cream-60:#FFF8E299; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 "Space Grotesk", system-ui, sans-serif; }
+  a { color:inherit; text-underline-offset:3px; }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .big { font-family:Anton, "Arial Narrow", sans-serif; font-weight:400; text-transform:uppercase; line-height:.9; letter-spacing:.005em; margin:0; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+  header { background:var(--red); color:var(--cream); padding-bottom:56px; }
+  .nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; padding:22px 0 48px; font-size:15px; }
+  .nav a { text-decoration:none; } .nav a:hover { text-decoration:underline; }
+  header h1 { font-size:clamp(56px, 10vw, 132px); }
+  header .tag { font-size:20px; max-width:40ch; margin:20px 0 0; }
+  .video { background:var(--ink); }
+  .video video { display:block; width:100%; max-width:1080px; margin:0 auto; }
+  section { padding:56px 0; border-bottom:1px solid var(--line); }
+  h2 { font:400 44px/.95 Anton, sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 20px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  p { max-width:62ch; margin:0 0 14px; }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:18px; }
+  ol.steps li { counter-increment:s; display:grid; grid-template-columns:56px 1fr; gap:14px; }
+  ol.steps li::before { content:counter(s); font:400 40px/1 Anton, sans-serif; color:var(--red); }
+  ol.steps b { display:block; }
+  table { border-collapse:collapse; width:100%; font-size:16px; }
+  th, td { text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:500; color:var(--muted); font-size:14px; }
+  tr:last-child td { font-weight:700; }
+  .lesson { font:500 22px/1.45 "Space Grotesk", sans-serif; max-width:40ch; }
+  .meta { font-size:15px; color:var(--muted); }
+  .cta { display:inline-block; margin-top:18px; background:var(--red); color:var(--cream); font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; }
+  footer { background:var(--red); color:var(--cream); padding:40px 0; }
+  @media (max-width:820px) { .two { grid-template-columns:1fr; gap:28px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="nav"><a href="./">sofia lo sardo</a><a href="./#altri">altri progetti</a><a href="cv.pdf">cv</a><a href="mailto:sofia.losardo@gmail.com">email</a></nav>
+    <h1 class="big">Gestural Canvas</h1>
+    <p class="tag">Un ambiente generativo che si disegna e si controlla con le mani, direttamente nel browser.</p>
+  </div>
+</header>
+
+<div class="video"><video src="../assets/projects/gestural-canvas/demo.mp4" poster="../assets/projects/gestural-canvas/demo-poster.webp" controls muted playsinline loop preload="metadata"></video></div>
+<main>
+<section><div class="wrap two">
+  <div>
+    <h2>Cosa fa</h2>
+    <p>Disegni nell'aria con un dito e il tratto viene riconosciuto e trasformato in una figura geometrica, in composizioni che ricordano Kandinsky.
+       Avvicinando pollice e indice attiri le particelle; chiudendo il pugno le fai esplodere.</p>
+    <p>Riconoscere cinque gesti era la parte facile. Il lavoro vero è stato renderli stabili in tempo reale, sia in locale sia online,
+       senza che nessuna immagine della webcam esca dal computer di chi la usa.</p>
+    <a class="cta" href="https://sofials.github.io/gestural-canvas/">Prova la demo</a>
+  </div>
+  <div>
+    <h2>In numeri</h2>
+    <p>99% di accuracy sul test set, con un Random Forest da 200 alberi addestrato sui punti della mano.</p>
+    <p>Il modello, esportato in JavaScript, pesa circa 0,5 MB compresso.</p>
+    <p class="meta">MediaPipe Hands, scikit-learn, m2cgen, JavaScript, Unity 6 (URP, C#), OSC/UDP, GitHub Pages. Progetto personale, fatto da sola.</p>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Come funziona</h2>
+  <ol class="steps"><li><span><b>Percezione</b>MediaPipe Hands riduce ogni fotogramma a 21 punti della mano. Il polso fa da origine e la distanza polso-medio da scala, così la posizione non dipende da quanto sei lontana dalla camera.</span></li><li><span><b>Classificazione</b>Un Random Forest riconosce il gesto dai punti normalizzati e accetta la risposta solo sopra una confidenza di 0,7. I cinque gesti sono scelti perché siano geometricamente il più diversi possibile.</span></li><li><span><b>Stabilità</b>Una media mobile sui 21 punti, un voto su 8 fotogrammi e una soglia diversa per entrare e uscire da un gesto: un fotogramma sbagliato non interrompe più il tratto.</span></li><li><span><b>Forma</b>Il tratto viene semplificato (Ramer-Douglas-Peucker); dal numero di angoli e da quanto è tondo si decide se è un triangolo, un rettangolo o un cerchio.</span></li><li><span><b>Pubblicazione</b>Lo stesso modello gira in JavaScript nel browser e comanda una build Unity WebGL; in locale parla con Unity via OSC.</span></li></ol>
+</div></section>
+<section><div class="wrap two">
+  <div>
+    <table><caption class="meta" style="text-align:left;caption-side:top;padding-bottom:6px">Riconoscere il dito puntato: dalle regole al machine learning</caption><thead><tr><th>Tentativo</th><th>Risultato</th></tr></thead><tbody><tr><td>Regola sulla distanza dal polso</td><td>Instabile, troppo sensibile al rumore</td></tr><tr><td>Angolo delle articolazioni in 3D</td><td>Ancora instabile: la profondità stimata dalla webcam è rumorosa</td></tr><tr><td>Solo x e y, senza profondità</td><td>Meglio, ma non basta</td></tr><tr><td>Soglie con isteresi e media mobile</td><td>Regge, ma compaiono false mani aperte</td></tr><tr><td>Nuovi gesti e solo machine learning</td><td>99% di accuracy, stabile nell'uso reale</td></tr></tbody></table>
+  </div>
+  <div>
+    <h2>Cosa ho imparato</h2>
+    <p class="lesson">Le regole geometriche vanno bene per i gesti netti. Per quelli ambigui vince un classificatore addestrato su dati veri: la scelta difficile è stata capire quando smettere di scrivere regole.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="./">Torna ai progetti</a></div></footer>
+</body>
+</html>

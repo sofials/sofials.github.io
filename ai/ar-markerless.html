@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AR markerless da zero, Sofia Lo Sardo</title>
+<meta name="description" content="La pipeline di un'app AR markerless ricostruita da zero in Python e OpenCV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --red:#A3170C; --cream:#FFF8E2; --paper:#FFFCF0; --ink:#1C1A17; --muted:#6A6257; --line:#E6DCC2; --cream-60:#FFF8E299; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:17px/1.6 "Space Grotesk", system-ui, sans-serif; }
+  a { color:inherit; text-underline-offset:3px; }
+  :focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+  .big { font-family:Anton, "Arial Narrow", sans-serif; font-weight:400; text-transform:uppercase; line-height:.9; letter-spacing:.005em; margin:0; }
+  .wrap { max-width:1080px; margin:0 auto; padding:0 28px; }
+  header { background:var(--red); color:var(--cream); padding-bottom:56px; }
+  .nav { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; padding:22px 0 48px; font-size:15px; }
+  .nav a { text-decoration:none; } .nav a:hover { text-decoration:underline; }
+  header h1 { font-size:clamp(56px, 10vw, 132px); }
+  header .tag { font-size:20px; max-width:40ch; margin:20px 0 0; }
+  .video { background:var(--ink); }
+  .video video { display:block; width:100%; max-width:1080px; margin:0 auto; }
+  section { padding:56px 0; border-bottom:1px solid var(--line); }
+  h2 { font:400 44px/.95 Anton, sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 20px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  p { max-width:62ch; margin:0 0 14px; }
+  ol.steps { list-style:none; counter-reset:s; padding:0; margin:0; display:grid; gap:18px; }
+  ol.steps li { counter-increment:s; display:grid; grid-template-columns:56px 1fr; gap:14px; }
+  ol.steps li::before { content:counter(s); font:400 40px/1 Anton, sans-serif; color:var(--red); }
+  ol.steps b { display:block; }
+  table { border-collapse:collapse; width:100%; font-size:16px; }
+  th, td { text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-weight:500; color:var(--muted); font-size:14px; }
+  tr:last-child td { font-weight:700; }
+  .lesson { font:500 22px/1.45 "Space Grotesk", sans-serif; max-width:40ch; }
+  .meta { font-size:15px; color:var(--muted); }
+  .cta { display:inline-block; margin-top:18px; background:var(--red); color:var(--cream); font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; }
+  footer { background:var(--red); color:var(--cream); padding:40px 0; }
+  @media (max-width:820px) { .two { grid-template-columns:1fr; gap:28px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="nav"><a href="./">sofia lo sardo</a><a href="./#altri">altri progetti</a><a href="cv.pdf">cv</a><a href="mailto:sofia.losardo@gmail.com">email</a></nav>
+    <h1 class="big">AR markerless da zero</h1>
+    <p class="tag">La pipeline di un'app di realtà aumentata senza marker, riscritta da zero in Python e OpenCV.</p>
+  </div>
+</header>
+
+<div class="video"><video src="../assets/projects/ar-markerless/pyrender.mp4" poster="../assets/projects/ar-markerless/pyrender-poster.webp" controls muted playsinline loop preload="metadata"></video></div>
+<main>
+<section><div class="wrap two">
+  <div>
+    <h2>Perché</h2>
+    <p>MindAR, ARKit e ARCore risolvono lo stesso problema: riconoscere un'immagine nel mondo reale e agganciarci un contenuto 3D mentre la camera si muove.
+       Le avevo usate per progetti in WebAR, e volevo capire cosa succede sotto.</p>
+    <p>Ho riscritto tutta la catena: dal riconoscimento dei punti dell'immagine fino a un modello 3D con texture e luce appoggiato sul foglio, che resta al suo posto mentre muovo la camera.</p>
+  </div>
+  <div>
+    <h2>Cosa ho fatto</h2>
+    <p>La pipeline completa, ripetuta a ogni fotogramma della webcam: trova i punti, li abbina, stima la posa, disegna, stabilizza.</p>
+    <p>Il ponte tra la camera reale e quella virtuale, cioè tra le convenzioni di OpenCV e quelle di OpenGL.</p>
+    <p>Prove sui limiti: rotazioni forti, foglio visto di sbieco, cambi di luce.</p>
+    <p class="meta">Python, OpenCV (ORB, BFMatcher, RANSAC, solvePnP), NumPy, trimesh, pyrender. Progetto personale, fatto da sola.</p>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <h2>Come funziona</h2>
+  <ol class="steps"><li><span><b>Trova i punti</b>ORB individua i punti caratteristici del foglio e del fotogramma. È veloce e libero da licenze, adatto al tempo reale.</span></li><li><span><b>Abbina</b>BFMatcher con distanza di Hamming, perché i descrittori sono binari, e un controllo incrociato per scartare gli abbinamenti sbagliati.</span></li><li><span><b>Stima la posa</b>Un'omografia con RANSAC tiene solo gli abbinamenti coerenti; poi solvePnP calcola dove si trova la camera nello spazio.</span></li><li><span><b>Disegna</b>Prima un modello a fil di ferro proiettato sul foglio, poi una mesh con materiali realistici in pyrender, con gli stessi parametri della camera vera.</span></li><li><span><b>Stabilizza</b>Una media mobile sulla posa toglie il tremolio piccolo; per le rotazioni ampie servirebbe interpolare le rotazioni (SLERP).</span></li></ol>
+</div></section>
+<div class="video"><video src="../assets/projects/ar-markerless/wireframe.mp4" poster="../assets/projects/ar-markerless/wireframe-poster.webp" controls muted playsinline loop preload="metadata"></video></div>
+<section><div class="wrap two">
+  <div>
+    <table><caption class="meta" style="text-align:left;caption-side:top;padding-bottom:6px">Il limite principale: rotazioni e cambi di luce</caption><thead><tr><th>Tentativo</th><th>Risultato</th></tr></thead><tbody><tr><td>Più contrasto locale (CLAHE) e più punti</td><td>Miglioramento minimo</td></tr><tr><td>Normalizzare l'illuminazione</td><td>Peggio: foglio e fotogramma diventano meno confrontabili</td></tr><tr><td>Ritorno a CLAHE</td><td>Base stabile; con luce estrema il limite è fisico</td></tr></tbody></table>
+  </div>
+  <div>
+    <h2>Cosa ho imparato</h2>
+    <p class="lesson">Con ombre forti l'informazione nei pixel non c'è più, e nessun filtro la recupera. Il passo successivo è seguire il foglio da un fotogramma all'altro, invece di ritrovarlo ogni volta da zero.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="./">Torna ai progetti</a></div></footer>
+</body>
+</html>

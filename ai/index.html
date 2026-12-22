@@ -30,33 +30,31 @@
   .hero h1 { font-size:clamp(64px, 11vw, 150px); }
   .hero p { max-width:44ch; font-size:18px; margin:22px 0 0; }
   .hero .small { font-size:15px; color:var(--cream-60); }
-  .phone { width:340px; height:690px; border:10px solid var(--ink); border-radius:44px; overflow:hidden; background:var(--ink); justify-self:end; }
-  .phone iframe { width:100%; height:100%; border:0; display:block; }
-  .phoneCap { font-size:14px; color:var(--cream-60); margin-top:10px; text-align:center; }
+  .phone { width:320px; aspect-ratio:432/854; border-radius:28px; overflow:hidden; background:var(--ink); box-shadow:0 0 0 1px #FFF8E233; justify-self:end; }
+  .phone video { width:100%; height:100%; display:block; object-fit:cover; }
+  .phoneCap { font-size:15px; margin-top:12px; text-align:center; }
+  .phoneCap span { font-size:12px; color:var(--cream-60); }
   .openGuide { display:none; }
   @media (max-width:860px) {
     .heroGrid { grid-template-columns:1fr; gap:24px; }
-    .phone, .phoneCap { display:none; }
-    .openGuide { display:inline-block; margin-top:22px; background:var(--cream); color:var(--red); font-weight:700; padding:10px 18px; border-radius:999px; text-decoration:none; }
+    .phone { width:min(280px, 80vw); margin:0 auto; }
   }
 </style>
 <header class="hero">
   <div class="wrap">
     <nav class="nav">
       <span>sofia lo sardo</span><span>torino</span>
-      <a href="cv.pdf">cv</a><a href="https://github.com/sofials">github</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="mailto:sofia.losardo@gmail.com">email</a>
+      <a href="https://sofials.github.io/">portfolio xr</a><a href="cv.pdf">cv</a><a href="https://github.com/sofials">github</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="mailto:sofia.losardo@gmail.com">email</a>
     </nav>
     <div class="heroGrid">
       <div>
         <h1 class="big">Computer vision e agenti AI</h1>
-        <p>Sono laureanda magistrale in Ingegneria del Cinema e dei Media Digitali al Politecnico di Torino, laurea a marzo 2027.
-           Costruisco sistemi che guardano il mondo da una camera e misuro quanto funzionano davvero, fuori dalle foto perfette.</p>
-        <p class="small">Qui ci sono i progetti tecnici. Il lavoro in XR e i progetti creativi sono nel <a href="https://sofials.github.io">portfolio principale</a>.</p>
-        <a class="openGuide" href="guida/">Apri la guida di Torino</a>
+        <p>Studio Ingegneria del Cinema e dei Media Digitali al Politecnico di Torino. Nella tesi sviluppo un assistente
+           che segue un montaggio dalla camera di un visore e segnala gli errori.</p>
       </div>
       <div>
-        <div class="phone"><iframe src="guida/" title="La guida di Torino, demo dal vivo" loading="lazy" allow="camera"></iframe></div>
-        <div class="phoneCap">La guida, dal vivo. <a href="guida/">Aprila a schermo intero</a></div>
+        <div class="phone"><video src="media/guida.mp4" poster="media/guida-poster.webp" autoplay muted loop playsinline aria-label="La guida di Torino in uso: riconosce la Mole Antonelliana, risponde a una domanda e rifiuta una foto del Colosseo"></video></div>
+        <div class="phoneCap"><a href="guida/">Prova la guida</a><br><span>Foto: Luca Petrino e Sanjib Chaudhary, CC BY-SA 4.0, Wikimedia Commons</span></div>
       </div>
     </div>
   </div>
@@ -96,19 +94,19 @@
 
 <section class="project" id="difetti">
   <div class="wrap">
-    <h2 class="big">Pezzo buono o difettoso?</h2>
+    <h2 class="big">Controllo qualità</h2>
     <div class="cols">
       <div>
-        <p class="when">Dicembre 2026, esperimento personale su Kaggle (GPU T4)</p>
-        <p>Su una linea di ispezione quasi tutti i pezzi sono buoni e i difetti sono rari e sempre diversi. Ho confrontato un metodo che impara
-           solo dai pezzi buoni con un Vision-Language Model a cui chiedo semplicemente se il pezzo ha un difetto.</p>
-        <p>Nella tesi ho visto che un VLM riconosce i passi di un montaggio ma fatica a distinguere un pezzo montato bene da uno montato male.
-           Qui misuro la stessa cosa su un benchmark industriale pubblico.</p>
+        <p>In una linea di produzione quasi tutti i pezzi sono buoni, e i difetti sono rari e ogni volta diversi: raccogliere esempi per
+           addestrare un modello è difficile. Ho messo a confronto due strade. PatchCore impara solo dai pezzi buoni e segnala tutto ciò che
+           se ne discosta. Un Vision-Language Model generico, senza addestramento, riceve la foto e la domanda "c'è un difetto?".</p>
+        <p>È la stessa domanda della mia tesi, dove il modello riconosce i passi di un montaggio ma non distingue ancora un pezzo
+           montato bene da uno montato male.</p>
         <dl>
-          <dt>Dati</dt><dd>MVTec AD, 15 categorie di oggetti e texture industriali, con i difetti annotati al pixel.</dd>
-          <dt>Metodi</dt><dd>PatchCore reimplementato in modo compatto (feature WideResNet-50, memoria di patch con coreset, mappa di calore);
-              Qwen2.5-VL-3B senza addestramento, con la probabilità di rispondere "yes" come punteggio.</dd>
-          <dt>Metrica</dt><dd>AUROC sulle stesse immagini per entrambi; per PatchCore anche la localizzazione al pixel.</dd>
+          <dt>Dati</dt><dd>MVTec AD: 15 tipi di oggetti e superfici industriali, con i difetti segnati pixel per pixel.</dd>
+          <dt>PatchCore</dt><dd>Riscritto in forma compatta: feature di una WideResNet-50, una memoria di pezzi d'immagine buoni, e la distanza da quella memoria come punteggio. Ne esce anche una mappa che indica dove sta il difetto.</dd>
+          <dt>VLM</dt><dd>Qwen2.5-VL-3B. Come punteggio uso la probabilità che risponda "yes", così posso confrontarlo con la stessa misura.</dd>
+          <dt>Misura</dt><dd>AUROC sulle stesse immagini: 1 vuol dire che separa sempre i pezzi buoni dai difettosi, 0,5 che tira a caso.</dd>
         </dl>
         <div class="links"><a href="https://github.com/sofials/sofials.github.io/blob/main/ai/difetti/pezzo_buono_o_difettoso.ipynb">Notebook</a></div>
       </div>
@@ -120,10 +118,11 @@
             <tr><td>VLM senza addestramento</td><td class="num">0,832</td><td class="num">non calcolata</td></tr>
           </tbody>
         </table>
-        <p class="tableNote">Sulle stesse 600 immagini date al VLM, PatchCore arriva a 0,987. PatchCore impiega circa 150 ms per immagine, il VLM circa 550 ms.</p>
-        <p>PatchCore non ha mai visto un difetto, eppure li riconosce quasi tutti e indica dove sono. Il VLM capisce qualcosa, ma dice "difettoso" solo nel 12% dei casi,
-           anche se metà dei pezzi lo sono. Va bene sulle texture (tessuto, pelle, legno) e male quando il difetto è un pezzo che manca o è montato storto
-           (dado, transistor, vite): lo stesso limite che vedo nella tesi. Da solo non basta; accanto a un metodo specializzato può spiegare a parole cosa è stato trovato.</p>
+        <p class="tableNote">Sulle stesse 600 immagini date al VLM, PatchCore arriva a 0,987. Tempo per immagine: circa 150 ms PatchCore, 550 ms il VLM.</p>
+        <p>PatchCore non ha mai visto un difetto, eppure li trova quasi tutti e sa dove sono. Il VLM intuisce qualcosa, ma risponde "difettoso"
+           solo nel 12% dei casi, quando i pezzi difettosi sono la metà. Se la cava sulle superfici (tessuto, pelle, legno) e fallisce quando
+           il problema è un pezzo che manca o è montato storto (dado, transistor, vite). Da solo non basta; accanto a PatchCore potrebbe
+           servire a descrivere a parole quello che PatchCore ha trovato.</p>
         <div class="chart" role="img" aria-label="AUROC per categoria: PatchCore quasi sempre sopra 0,95, il VLM tra 0,64 e 0,99">
           <div class="legend"><span><i class="pc"></i>PatchCore</span><span><i class="vl"></i>VLM</span><span class="half">la linea tratteggiata è 0,5, cioè il caso</span></div>
           <div class="cat"><span>bottle</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:90.7%"></i></div><span class="v">1,00 / 0,91</span></div><div class="cat"><span>cable</span><div class="bars"><i class="pc" style="width:99.8%"></i><i class="vl" style="width:81.8%"></i></div><span class="v">1,00 / 0,82</span></div><div class="cat"><span>capsule</span><div class="bars"><i class="pc" style="width:94.3%"></i><i class="vl" style="width:74.9%"></i></div><span class="v">0,94 / 0,75</span></div><div class="cat"><span>carpet</span><div class="bars"><i class="pc" style="width:98.0%"></i><i class="vl" style="width:98.1%"></i></div><span class="v">0,98 / 0,98</span></div><div class="cat"><span>grid</span><div class="bars"><i class="pc" style="width:99.8%"></i><i class="vl" style="width:94.9%"></i></div><span class="v">1,00 / 0,95</span></div><div class="cat"><span>hazelnut</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:98.9%"></i></div><span class="v">1,00 / 0,99</span></div><div class="cat"><span>leather</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:99.5%"></i></div><span class="v">1,00 / 0,99</span></div><div class="cat"><span>metal nut</span><div class="bars"><i class="pc" style="width:99.8%"></i><i class="vl" style="width:63.7%"></i></div><span class="v">1,00 / 0,64</span></div><div class="cat"><span>pill</span><div class="bars"><i class="pc" style="width:95.0%"></i><i class="vl" style="width:78.7%"></i></div><span class="v">0,95 / 0,79</span></div><div class="cat"><span>screw</span><div class="bars"><i class="pc" style="width:96.0%"></i><i class="vl" style="width:67.0%"></i></div><span class="v">0,96 / 0,67</span></div><div class="cat"><span>tile</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:89.4%"></i></div><span class="v">1,00 / 0,89</span></div><div class="cat"><span>toothbrush</span><div class="bars"><i class="pc" style="width:99.2%"></i><i class="vl" style="width:76.2%"></i></div><span class="v">0,99 / 0,76</span></div><div class="cat"><span>transistor</span><div class="bars"><i class="pc" style="width:99.5%"></i><i class="vl" style="width:65.1%"></i></div><span class="v">0,99 / 0,65</span></div><div class="cat"><span>wood</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:98.7%"></i></div><span class="v">1,00 / 0,99</span></div><div class="cat"><span>zipper</span><div class="bars"><i class="pc" style="width:100.0%"></i><i class="vl" style="width:70.8%"></i></div><span class="v">1,00 / 0,71</span></div>
@@ -158,21 +157,22 @@
     <h2 class="big">La guida di Torino</h2>
     <div class="cols">
       <div>
-        <p class="when">Dicembre 2026, web app per telefono, Gemini API e ricerca nei testi direttamente nel browser</p>
-        <p>Inquadri un luogo: un Vision-Language Model riconosce quale luogo della guida stai guardando, poi l'assistente risponde
-           alle domande usando solo i testi della guida e indica la fonte. Se il luogo non c'è, o la risposta non c'è, lo dice invece di inventare.</p>
-        <p>È l'architettura della mia tesi, camera, poi un VLM che capisce il contesto, poi un assistente, applicata alla visita di una città.</p>
+        <p>Una guida turistica da usare con la fotocamera del telefono. Inquadri un monumento, un Vision-Language Model capisce quale
+           dei luoghi della guida hai davanti, e poi puoi fargli domande. Le risposte vengono solo dai testi della guida e citano la fonte;
+           se il luogo non c'è, o l'informazione manca, la guida lo dice.</p>
+        <p>I testi vengono cercati per parole chiave direttamente nel telefono, senza server. È lo schema della tesi, camera, modello che
+           capisce la scena, assistente, portato in una città.</p>
         <div class="links"><a href="guida/">Prova la guida</a><a href="https://github.com/sofials/sofials.github.io/tree/main/ai/guida">Codice</a></div>
       </div>
       <div>
-        <p>L'ho provata su 25 foto prese da Wikimedia Commons, scelte apposta normali: tram e cavi davanti, neve, folla, un rally in piazza,
-           scorci tra i palazzi, una sala del museo. Cinque sono di luoghi che nella guida non ci sono.</p>
+        <p>L'ho provata su 25 foto da Wikimedia Commons, scelte tra quelle meno curate: tram e cavi davanti, neve, folla, un rally in piazza,
+           scorci tra i palazzi, una sala del museo. Cinque mostrano luoghi che nella guida non ci sono.</p>
         <div class="score">
           <div><b>20 su 20</b>luoghi della guida riconosciuti</div>
           <div><b>4 su 5</b>luoghi fuori dalla guida rifiutati</div>
         </div>
-        <p>L'errore: Piazza Vittorio Veneto scambiata per Piazza San Carlo, con confidenza 0,95. Sono due piazze porticate di Torino;
-           una confidenza alta non basta a escludere questi casi. È un test piccolo, con foto scelte a mano, non un benchmark.</p>
+        <p>L'unico errore: Piazza Vittorio Veneto presa per Piazza San Carlo, con confidenza 0,95. Sono due piazze porticate di Torino,
+           e una confidenza alta non basta a escludere questi scambi. È una prova piccola, con foto scelte a mano, non un benchmark.</p>
       </div>
     </div>
     <div class="tiles">
@@ -211,9 +211,10 @@
     <h2 class="big">La tesi</h2>
     <div class="cols">
       <div>
-        <p class="when">2026, in corso, Politecnico di Torino, relatori Manuri e Sanna</p>
-        <p>Un assistente che, dalla camera di un visore Meta Quest 3S, segue un operatore durante un montaggio e riconosce i passi e gli
-           errori d'ordine, unendo il grafo della procedura ricavato dal manuale e un Vision-Language Model interrogato con domande mirate.</p>
+        <p class="when">In corso, Politecnico di Torino</p>
+        <p>Un assistente per chi monta un oggetto seguendo un manuale. Guarda il lavoro dalla camera di un Meta Quest 3S, capisce a che
+           passo sei e ti avvisa se ne salti uno o li fai nell'ordine sbagliato.</p>
+        <p>Unisce la sequenza dei passi ricavata dal manuale e un Vision-Language Model a cui faccio domande mirate su ogni passo.</p>
       </div>
       <dl>
         <dt>Modello</dt><dd>Qwen3.5-9B con fine-tuning LoRA su IndustReal e Assembly101, confrontato con NVIDIA Cosmos3 Nano.</dd>
@@ -227,7 +228,10 @@
 </section>
 
 <style>
-  .others { display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; }
+  .others { display:grid; grid-template-columns:repeat(2, 1fr); gap:36px; }
+  .card { text-decoration:none; display:block; }
+  .card img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; margin-bottom:14px; }
+  .card:hover h3 { text-decoration:underline; text-decoration-thickness:3px; text-underline-offset:6px; }
   .others h3 { font:400 34px/.95 Anton, sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 10px; }
   .others p { margin:0; font-size:16px; }
   @media (max-width:860px) { .others { grid-template-columns:1fr; } }
@@ -236,9 +240,16 @@
   <div class="wrap">
     <h2 class="big">Altri progetti</h2>
     <div class="others">
-      <div><h3>Gestural Canvas</h3><p>Un ambiente generativo controllato con i gesti della mano: classificatore Random Forest sui landmark di MediaPipe (99% di accuracy) in un'app Unity WebGL.</p></div>
-      <div><h3>AR markerless da zero</h3><p>Realtà aumentata senza marker e senza librerie AR: feature ORB, stima robusta con RANSAC e posa della camera con solvePnP, in Python e OpenCV.</p></div>
-      <div><h3>Agente GAIA</h3><p>Un agente LLM che risponde a domande complesse usando strumenti esterni e passa da sola a un altro modello quando uno fallisce.</p></div>
+      <a class="card" href="gestural-canvas.html">
+        <img src="../assets/projects/gestural-canvas/cover.webp" alt="Gestural Canvas" loading="lazy">
+        <h3>Gestural Canvas</h3>
+        <p>Disegni nell'aria con la mano e il tratto diventa una forma; con un pizzico attiri le particelle, con il pugno le fai esplodere. Gira tutto nel browser.</p>
+      </a>
+      <a class="card" href="ar-markerless.html">
+        <img src="../assets/projects/ar-markerless/cover.webp" alt="AR markerless" loading="lazy">
+        <h3>AR markerless da zero</h3>
+        <p>La pipeline di un'app di realtà aumentata riscritta a mano in Python e OpenCV: trova il foglio nell'inquadratura, calcola dove sta la camera e ci appoggia sopra un oggetto 3D.</p>
+      </a>
     </div>
   </div>
 </section>
@@ -255,7 +266,6 @@
   <div class="wrap">
     <p class="big">Scrivimi</p>
     <div class="nav"><a href="mailto:sofia.losardo@gmail.com">sofia.losardo@gmail.com</a><a href="https://www.linkedin.com/in/sofia-lo-sardo">linkedin</a><a href="https://github.com/sofials">github</a><a href="cv.pdf">cv</a></div>
-    <p class="stack">Python, PyTorch, OpenCV, MediaPipe, Hugging Face, vLLM, Docker, Git, Linux, C#, Unity, TypeScript</p>
   </div>
 </footer>
 
