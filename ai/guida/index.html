@@ -110,7 +110,7 @@
     dialog label { display:block; font-size:13px; color:var(--cream-60); margin:14px 0 2px; }
     dialog input { width:100%; font:inherit; font-size:16px; padding:8px 0; border:0; border-bottom:1.5px solid var(--cream-60); background:transparent; color:var(--cream); }
     dialog p { font-size:14px; }
-    .dlgBtns { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+    .dlgBtns { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:18px; }
     .dlgBtns button { border:1.5px solid var(--cream); background:none; border-radius:999px; padding:8px 16px; }
     .dlgBtns .primary { background:var(--cream); color:var(--red); font-weight:700; }
   </style>
@@ -118,10 +118,10 @@
   <p>Serve per riconoscere le foto e rispondere. Resta solo in questo browser e viene inviata solo a Google.
      Senza chiave puoi comunque scegliere un luogo dall'elenco e leggere i passaggi della guida.</p>
   <label for="apiKey">Chiave Gemini</label>
-  <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off">
+  <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false">
   <label for="model">Modello</label>
   <input id="model" value="gemini-3.5-flash-lite">
-  <div class="dlgBtns"><button id="btnClose">Annulla</button><button class="primary" id="btnSave">Salva</button></div>
+  <div class="dlgBtns"><button id="btnForget" class="hidden">Cancella chiave</button><button id="btnClose">Annulla</button><button class="primary" id="btnSave">Salva</button></div>
 </dialog>
 
 </div>
@@ -300,9 +300,24 @@ document.fonts?.ready.then(fitTitle); addEventListener("resize", fitTitle);
 function addMsg(html) { const log = $("log"); if (log) { log.insertAdjacentHTML("beforeend", html); $("sheet").scrollTop = 1e6; } }
 
 // ---------- impostazioni ----------
-$("btnSettings").onclick = () => { $("apiKey").value = apiKey(); $("model").value = modelName(); $("settings").showModal(); };
+// la chiave salvata non viene mai rimessa nel campo: si vede solo se c'è o no
+function keyState() {
+  const has = !!apiKey();
+  $("apiKey").value = "";
+  $("apiKey").placeholder = has ? "chiave salvata, scrivine una nuova per sostituirla" : "AIza…";
+  $("btnForget").classList.toggle("hidden", !has);
+}
+$("btnSettings").onclick = () => { keyState(); $("model").value = modelName(); $("settings").showModal(); };
 $("btnClose").onclick = () => $("settings").close();
-$("btnSave").onclick = () => { store.set("gemini_key", $("apiKey").value.trim()); store.set("gemini_model", $("model").value.trim() || "gemini-3.5-flash-lite"); $("settings").close(); status("Chiave salvata."); };
+$("btnForget").onclick = () => { store.set("gemini_key", ""); try { localStorage.removeItem("gemini_key"); } catch {} keyState(); status("Chiave cancellata da questo browser."); };
+$("btnSave").onclick = () => {
+  const k = $("apiKey").value.trim();
+  if (k) store.set("gemini_key", k);
+  store.set("gemini_model", $("model").value.trim() || "gemini-3.5-flash-lite");
+  $("apiKey").value = "";
+  $("settings").close();
+  status(k ? "Chiave salvata in questo browser." : "Impostazioni salvate.");
+};
 </script>
 </body>
 </html>
