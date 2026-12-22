@@ -90,6 +90,13 @@
           <div class="next-body"><h3>${esc(next.title)}</h3><p>${esc(next[LANG].tagline)}</p></div>
         </a>
       </article>`;
+    // la copertina non va oltre la sua risoluzione, così non si sgrana
+    const im = root.querySelector(".p-cover img");
+    if (im) {
+      const fit = () => { const c = im.parentElement; c.style.maxWidth = Math.min(im.naturalWidth * 1.1, 1100) + "px"; c.style.aspectRatio = im.naturalWidth + "/" + im.naturalHeight; };
+      im.loading = "eager";
+      if (im.complete && im.naturalWidth) fit(); else im.addEventListener("load", fit);
+    }
   }
 
   document.addEventListener("DOMContentLoaded", render);
