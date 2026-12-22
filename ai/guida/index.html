@@ -4,60 +4,65 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guida di Torino · demo</title>
-<meta name="theme-color" content="#1D4E9E">
+<meta name="theme-color" content="#A3170C">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* Guida da usare all'aperto: foto sopra, "pagina" della guida sotto, comandi in basso a portata di pollice.
-     Literata per i testi della guida, Atkinson Hyperlegible (pensato per la leggibilità) per i comandi. */
-  :root { --paper:#FBFAF7; --ink:#1D1D1B; --muted:#6B6A64; --line:#E2DFD6; --savoia:#1D4E9E; --giallo:#E0A93B; --around:#D9D6CF; }
+  /* Foto a tutto schermo, un pannello rosso pieno con il nome del luogo in un bastone condensato enorme, testo crema. */
+  :root { --red:#A3170C; --red-deep:#7E0F07; --cream:#FFF8E2; --cream-60:#FFF8E299; --cream-25:#FFF8E240; --dark:#1C1A17; }
   * { box-sizing:border-box; }
   html, body { height:100%; }
-  body { margin:0; background:var(--around); color:var(--ink); font:16px/1.4 "Atkinson Hyperlegible", system-ui, sans-serif; }
-  .app { max-width:430px; height:100dvh; margin:0 auto; display:flex; flex-direction:column; background:var(--paper); position:relative; overflow:hidden; }
-  @media (min-width:600px) { .app { height:min(100dvh, 900px); margin-top:max(0px, calc((100dvh - 900px) / 2)); } }
-  :focus-visible { outline:3px solid var(--giallo); outline-offset:2px; }
+  body { margin:0; background:var(--dark); color:var(--cream); font:15px/1.5 "Space Grotesk", system-ui, sans-serif; }
+  .app { position:relative; max-width:430px; height:100dvh; margin:0 auto; overflow:hidden; background:var(--dark); }
+  @media (min-width:600px) { .app { height:min(100dvh, 900px); margin-top:max(0px, calc((100dvh - 900px) / 2)); border-radius:18px; } }
+  :focus-visible { outline:2px solid var(--cream); outline-offset:3px; }
   .hidden { display:none !important; }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+  button { font:inherit; color:inherit; cursor:pointer; }
 </style>
 </head>
 <body>
 <div class="app">
 
 <style>
-  #stage { position:relative; flex:0 0 46%; background:#2A2A28; overflow:hidden; }
+  #stage { position:absolute; inset:0 0 auto 0; height:52%; }
   #stage video, #stage img { width:100%; height:100%; object-fit:cover; display:block; }
-  #placeholder { position:absolute; inset:0; display:grid; place-items:center; color:#CFCBC0; font-size:15px; padding:24px; text-align:center; }
-  #btnSettings { position:absolute; top:max(10px, env(safe-area-inset-top)); right:10px; background:#FBFAF7E6; color:var(--ink);
-                 border:0; border-radius:999px; padding:7px 12px; font:inherit; font-size:14px; }
+  #placeholder { position:absolute; inset:0; display:grid; place-items:center; color:var(--cream-60); text-align:center; padding:24px;
+                 background:repeating-linear-gradient(135deg, #24211D 0 14px, #1F1C19 14px 28px); }
+  .top { position:absolute; z-index:3; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
+         padding:max(14px, env(safe-area-inset-top)) 20px 14px; font-size:14px; text-shadow:0 1px 6px #0008; }
+  .top span, .top button { color:var(--cream); }
+  #btnSettings { background:none; border:0; padding:4px 0; text-decoration:underline; text-underline-offset:3px; }
 </style>
 <div id="stage">
   <video id="video" playsinline muted class="hidden"></video>
   <img id="still" class="hidden" alt="La foto da riconoscere">
-  <div id="placeholder">Inquadra un monumento di Torino</div>
-  <button id="btnSettings">Chiave API</button>
+  <div id="placeholder">inquadra un monumento</div>
 </div>
+<div class="top"><span>torino</span><span>guida sul posto</span><button id="btnSettings">chiave api</button></div>
 
 <style>
-  #sheet { flex:1; overflow:auto; padding:18px 20px 12px; border-top:6px solid var(--giallo); }
-  #sheet h1 { font:600 26px/1.15 Literata, Georgia, serif; margin:-18px -20px 4px; padding:16px 20px 6px; letter-spacing:-.01em;
-               position:sticky; top:-18px; background:var(--paper); }
-  .how { font-size:13px; color:var(--muted); margin:0 0 14px; }
-  .intro p { font:17px/1.55 Literata, Georgia, serif; margin:0 0 10px; }
-  .intro ul { margin:0; padding-left:18px; font:16px/1.6 Literata, Georgia, serif; }
-  .q { font-size:14px; color:var(--muted); margin:16px 0 4px; }
-  .a { font:17px/1.6 Literata, Georgia, serif; margin:0; }
-  .src { font-size:13px; color:var(--muted); margin-top:6px; }
-  .src a, .intro a { color:var(--savoia); }
-  .note { font:17px/1.55 Literata, Georgia, serif; }
-  #status { font-size:14px; color:var(--savoia); min-height:20px; margin-top:12px; }
+  .panel { position:absolute; left:0; right:0; bottom:0; height:56%; background:var(--red); display:flex; flex-direction:column; z-index:2; }
+  #sheet { flex:1; overflow:auto; padding:18px 22px 8px; }
+  #sheet h1 { font:400 64px/.9 Anton, "Arial Narrow", sans-serif; text-transform:uppercase; margin:-18px -22px 10px;
+              padding:18px 22px 4px; letter-spacing:.005em; position:sticky; top:-18px; background:var(--red); z-index:1; }
+  .how { font-size:13px; color:var(--cream-60); margin:0 0 14px; }
+  .intro p { margin:0 0 10px; max-width:34ch; }
+  .intro ul { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:6px; }
+  .intro li { border:1px solid var(--cream-25); border-radius:999px; padding:3px 10px; font-size:13px; }
+  .q { font-size:13px; color:var(--cream-60); margin:16px 0 2px; }
+  .a { margin:0; font-size:16px; line-height:1.55; }
+  .src { font-size:12px; color:var(--cream-60); margin-top:6px; }
+  .src a { color:var(--cream); }
+  .note { font-size:16px; }
+  #status { font-size:13px; color:var(--cream); min-height:18px; margin-top:10px; }
 </style>
+<section class="panel">
 <main id="sheet">
   <div id="card">
     <h1>Guida di Torino</h1>
-    <p class="how">Demo con cinque luoghi del centro</p>
     <div class="intro">
-      <p>Inquadra uno di questi luoghi e premi il pulsante rotondo. La guida lo riconosce dalla foto e risponde alle tue domande usando solo i suoi testi.</p>
+      <p>Inquadra uno di questi luoghi e premi il pulsante. La guida lo riconosce dalla foto e risponde alle domande usando solo i suoi testi.</p>
       <ul id="placeList"></ul>
     </div>
   </div>
@@ -65,51 +70,54 @@
 </main>
 
 <style>
-  #controls { border-top:1px solid var(--line); padding:10px 16px max(12px, env(safe-area-inset-bottom)); background:var(--paper); }
-  #askRow { display:flex; gap:8px; margin-bottom:10px; }
-  #question { flex:1; min-width:0; font:inherit; font-size:16px; padding:11px 14px; border:1.5px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); }
-  #btnAsk { font:inherit; font-weight:700; border:0; border-radius:999px; padding:0 16px; background:var(--savoia); color:#fff; }
+  #controls { padding:8px 20px max(12px, env(safe-area-inset-bottom)); border-top:1px solid var(--cream-25); }
+  #askRow { display:flex; gap:10px; align-items:center; margin:4px 0 8px; }
+  #question { flex:1; min-width:0; font:inherit; font-size:16px; padding:9px 0; border:0; border-bottom:1.5px solid var(--cream-60);
+              background:transparent; color:var(--cream); border-radius:0; }
+  #question::placeholder { color:var(--cream-60); }
+  #question:focus { outline:none; border-bottom-color:var(--cream); }
+  #btnAsk { border:0; background:var(--cream); color:var(--red); font-weight:700; border-radius:999px; padding:8px 16px; }
   .bar { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
-  .side { font:inherit; font-size:14px; background:none; border:0; color:var(--ink); padding:10px 4px; }
-  .side.right { justify-self:end; }
-  .side.left { justify-self:start; }
-  .shutter { width:68px; height:68px; border-radius:50%; border:4px solid var(--savoia); background:#fff; padding:5px; display:grid; place-items:center; }
-  .shutter span { width:100%; height:100%; border-radius:50%; background:var(--savoia); display:block; }
-  .shutter:active span { transform:scale(.92); }
-  .shutterLabel { text-align:center; font-size:13px; color:var(--muted); margin-top:4px; }
+  .side { background:none; border:0; font-size:14px; padding:10px 0; }
+  .side.right { justify-self:end; } .side.left { justify-self:start; }
+  .shutter { width:64px; height:64px; border-radius:50%; border:2px solid var(--cream); background:none; padding:5px; }
+  .shutter span { display:block; width:100%; height:100%; border-radius:50%; background:var(--cream); }
+  .shutter:active span { transform:scale(.9); }
+  .shutterLabel { text-align:center; font-size:12px; color:var(--cream-60); margin-top:2px; }
   #manualPlace { position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
 </style>
 <footer id="controls">
   <div id="askRow" class="hidden">
-    <input id="question" placeholder="Chiedi qualcosa su questo luogo" autocomplete="off" enterkeyhint="send">
+    <input id="question" placeholder="chiedi qualcosa su questo luogo" autocomplete="off" enterkeyhint="send">
     <button id="btnAsk">Chiedi</button>
   </div>
   <div class="bar">
-    <button class="side left" id="btnUpload">Carica foto</button>
+    <button class="side left" id="btnUpload">carica foto</button>
     <button class="shutter" id="btnShutter" aria-label="Avvia la fotocamera"><span></span></button>
-    <button class="side right" id="btnList">Scegli dall'elenco</button>
+    <button class="side right" id="btnList">scegli dall'elenco</button>
   </div>
-  <div class="shutterLabel" id="shutterLabel">Avvia fotocamera</div>
+  <div class="shutterLabel" id="shutterLabel">avvia fotocamera</div>
   <input type="file" id="file" accept="image/*" class="hidden">
   <select id="manualPlace" aria-label="Scegli il luogo dall'elenco"><option value="">Scegli il luogo</option></select>
 </footer>
+</section>
 
 <dialog id="settings">
   <style>
-    dialog { border:0; border-radius:16px; max-width:380px; width:92%; padding:20px; background:var(--paper); color:var(--ink); }
-    dialog::backdrop { background:#1D1D1B99; }
-    dialog h2 { font:600 21px Literata, Georgia, serif; margin:0 0 8px; }
-    dialog label { display:block; font-size:14px; color:var(--muted); margin:12px 0 4px; }
-    dialog input { width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; background:#fff; }
-    dialog p { font-size:14px; color:var(--muted); }
-    .dlgBtns { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; }
-    .dlgBtns button { font:inherit; border-radius:999px; padding:9px 16px; border:1.5px solid var(--line); background:#fff; }
-    .dlgBtns .primary { background:var(--savoia); border-color:var(--savoia); color:#fff; font-weight:700; }
+    dialog { border:0; border-radius:0; max-width:380px; width:92%; padding:22px; background:var(--red); color:var(--cream); }
+    dialog::backdrop { background:#1C1A17CC; }
+    dialog h2 { font:400 40px/.95 Anton, sans-serif; text-transform:uppercase; margin:0 0 10px; }
+    dialog label { display:block; font-size:13px; color:var(--cream-60); margin:14px 0 2px; }
+    dialog input { width:100%; font:inherit; font-size:16px; padding:8px 0; border:0; border-bottom:1.5px solid var(--cream-60); background:transparent; color:var(--cream); }
+    dialog p { font-size:14px; }
+    .dlgBtns { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
+    .dlgBtns button { border:1.5px solid var(--cream); background:none; border-radius:999px; padding:8px 16px; }
+    .dlgBtns .primary { background:var(--cream); color:var(--red); font-weight:700; }
   </style>
-  <h2>Chiave API Gemini</h2>
+  <h2>Chiave API</h2>
   <p>Serve per riconoscere le foto e rispondere. Resta solo in questo browser e viene inviata solo a Google.
      Senza chiave puoi comunque scegliere un luogo dall'elenco e leggere i passaggi della guida.</p>
-  <label for="apiKey">Chiave</label>
+  <label for="apiKey">Chiave Gemini</label>
   <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off">
   <label for="model">Modello</label>
   <input id="model" value="gemini-3.5-flash-lite">
@@ -154,7 +162,7 @@ async function startCamera() {
     stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment", width: { ideal: 1280 } }, audio: false });
     $("video").srcObject = stream; await $("video").play();
     showSource("video");
-    setShutter("Scatta e riconosci");
+    setShutter("scatta e riconosci");
   } catch (e) { status("La fotocamera non è disponibile (" + e.message + "). Carica una foto dalla galleria."); }
 }
 function stopCamera() { if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
@@ -164,7 +172,7 @@ $("btnShutter").onclick = () => {
   lastImage = frameToJpeg($("video"));
   $("still").src = "data:image/jpeg;base64," + lastImage;
   stopCamera(); showSource("still");
-  setShutter("Nuova foto", "Riavvia la fotocamera");
+  setShutter("nuova foto", "Riavvia la fotocamera");
   recognize();
 };
 $("btnUpload").onclick = () => $("file").click();
@@ -174,7 +182,7 @@ $("file").onchange = () => {
   $("still").onload = () => { lastImage = frameToJpeg($("still")); recognize(); };
   $("still").src = URL.createObjectURL(f);
   showSource("still");
-  setShutter("Avvia fotocamera");
+  setShutter("avvia fotocamera");
   $("file").value = "";
 };
 $("btnList").onclick = () => { $("manualPlace").showPicker ? $("manualPlace").showPicker() : $("manualPlace").focus(); };
@@ -188,7 +196,8 @@ function frameToJpeg(el, maxSide = 768) {
 }
 
 // ---------- chiamata al modello ----------
-async function gemini(parts, json = false) {
+async function gemini(parts, json = false, tries = 3) {
+  for (let i = 0; ; i++) {
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName())}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey() },
@@ -197,9 +206,11 @@ async function gemini(parts, json = false) {
       generationConfig: { temperature: 0.2, ...(json ? { responseMimeType: "application/json" } : {}) },
     }),
   });
-  if (!res.ok) throw new Error(`API ${res.status}: ${(await res.text()).slice(0, 200)}`);
+  if ((res.status === 429 || res.status === 503) && i < tries - 1) { await new Promise(r => setTimeout(r, 1500 * (i + 1))); continue; }
+  if (!res.ok) throw new Error(res.status === 503 ? "Il modello è sovraccarico in questo momento. Riprova tra poco." : `API ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = await res.json();
   return data.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("") || "";
+  }
 }
 
 // ---------- 1. riconoscimento del luogo ----------
@@ -263,12 +274,29 @@ function openPlace(place, how) {
   current = place; $("manualPlace").value = place.id;
   $("card").innerHTML = `<h1>${esc(place.name)}</h1><p class="how">${esc(how)}</p><div id="log"></div>`;
   $("askRow").classList.remove("hidden");
+  fitTitle();
 }
 function showUnknown(reason) {
   $("card").innerHTML = `<h1>Luogo non trovato</h1>` +
     `<p class="how">${reason ? esc(reason) : ""}</p>` +
     `<p class="note">Questo luogo non è nella guida, oppure la foto non basta per riconoscerlo. Prova a inquadrarlo meglio o sceglilo dall'elenco.</p>`;
+  fitTitle();
 }
+// il titolo usa la misura più grande in cui la parola più lunga sta in una riga
+function fitTitle() {
+  const h = document.querySelector("#sheet h1"); if (!h) return;
+  const words = h.textContent.split(/\s+/);
+  const probe = document.createElement("span"); probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit;text-transform:uppercase";
+  h.appendChild(probe);
+  const avail = h.clientWidth - 44;
+  let size = 64;
+  for (; size > 30; size -= 2) {
+    h.style.fontSize = size + "px";
+    if (words.every(w => { probe.textContent = w; return probe.offsetWidth <= avail; })) break;
+  }
+  probe.remove();
+}
+document.fonts?.ready.then(fitTitle); addEventListener("resize", fitTitle);
 function addMsg(html) { const log = $("log"); if (log) { log.insertAdjacentHTML("beforeend", html); $("sheet").scrollTop = 1e6; } }
 
 // ---------- impostazioni ----------
