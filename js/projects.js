@@ -16,10 +16,78 @@ window.TAGS = {
   installation: { it: "Installazioni", en: "Installations" },
   game: { it: "Game", en: "Game" },
   art3d: { it: "3D / VFX", en: "3D / VFX" },
-  animation: { it: "Animazione", en: "Animation" }
+  animation: { it: "Animazione", en: "Animation" },
+  ai: { it: "AI / Agenti", en: "AI / Agents" },
+  robotics: { it: "Robotica", en: "Robotics" }
 };
 
 window.PROJECTS = [
+  {
+    id: "tesi-agente-xr",
+    title: "Agente AI proattivo in XR · tesi",
+    file: "xr_agent.thesis",
+    year: "2026/27",
+    tags: ["ai", "cv", "vr", "robotics"],
+    featured: true,
+    accent: "#76b900",
+    cover: "",
+    gallery: [],
+    video: "",
+    stack: ["NVIDIA XR AI", "DGX Spark", "VLM / LLM / speech in locale", "RAG", "Python", "Unity (C#)", "Meta Quest Pro + eye tracking", "LiveKit", "ROS", "Comau e.DO"],
+    links: [],
+    it: {
+      tagline: "Un agente che guarda il montaggio insieme a te, capisce a che passo sei e decide da solo quando intervenire.",
+      context: "Tesi magistrale · Politecnico di Torino, DAUIN, gruppo GRAINS · in corso, laurea prevista marzo 2027",
+      role: "Progettazione e sviluppo dell'intero sistema: agente, client XR, integrazione con il robot, studio con utenti",
+      concept: [
+        "Gli assistenti AI per l'industria in realtà estesa rispondono quasi sempre solo quando l'operatore li interroga. Questo agente invece segue la procedura mentre viene svolta, riconosce passi ed errori e sceglie se e quando intervenire.",
+        "Il caso d'uso è il montaggio assistito di una morsa insieme al robot collaborativo Comau e.DO. Uno studio con utenti confronta l'agente proattivo con uno reattivo; come estensione, la stima del carico cognitivo dallo sguardo aiuta a scegliere il momento dell'intervento."
+      ],
+      did: [
+        "Agente multimodale su NVIDIA XR AI con modelli di visione, linguaggio e voce eseguiti in locale su DGX Spark",
+        "Riconoscimento di passi ed errori da camera in prima persona: grafo della procedura ricavato dal manuale + RAG + VLM interrogato con domande mirate per ogni passo",
+        "Context engineering: nei casi incerti il VLM riceve anche la pagina del manuale",
+        "Client Unity per Meta Quest Pro con eye tracking, comunicazione in tempo reale via LiveKit",
+        "Integrazione con il robot collaborativo e.DO tramite ROS (in sviluppo)"
+      ],
+      hood: {
+        intro: "Percepire → capire il passo → decidere se intervenire → agire, con l'operatore e con il robot.",
+        steps: [
+          { t: "Percezione", d: "Video in prima persona, voce e sguardo dal Quest Pro, inviati in tempo reale con LiveKit al DGX Spark." },
+          { t: "Procedura", d: "Il manuale diventa un grafo di passi; il RAG recupera le parti pertinenti del documento." },
+          { t: "Verifica", d: "Un VLM risponde a domande mirate sullo stato del montaggio per confermare il passo o segnalare un errore." },
+          { t: "Proattività", d: "Una politica di intervento decide se e quando parlare, usando anche il carico cognitivo stimato dallo sguardo." },
+          { t: "Robot", d: "L'agente coordina il robot collaborativo e.DO tramite ROS durante la procedura (in sviluppo)." }
+        ]
+      }
+    },
+    en: {
+      tagline: "An agent that watches the assembly with you, knows which step you're on and decides by itself when to step in.",
+      context: "MSc thesis · Politecnico di Torino, DAUIN, GRAINS group · in progress, graduating March 2027",
+      role: "Design and development of the whole system: agent, XR client, robot integration, user study",
+      concept: [
+        "AI assistants for industry in extended reality mostly answer only when the operator asks. This agent follows the procedure as it happens, recognises steps and errors, and decides whether and when to intervene.",
+        "The use case is an assisted vise assembly together with the Comau e.DO collaborative robot. A user study compares the proactive agent with a reactive one; as an extension, gaze-based cognitive load estimation helps choose when to intervene."
+      ],
+      did: [
+        "Multimodal agent on NVIDIA XR AI with vision, language and speech models running locally on a DGX Spark",
+        "Step and error recognition from an egocentric camera: procedure graph built from the manual + RAG + a VLM asked targeted questions for each step",
+        "Context engineering: in uncertain cases the VLM also receives the manual page",
+        "Unity client for Meta Quest Pro with eye tracking, real-time streaming over LiveKit",
+        "Integration with the e.DO collaborative robot via ROS (in progress)"
+      ],
+      hood: {
+        intro: "Perceive → understand the step → decide whether to intervene → act, with the operator and the robot.",
+        steps: [
+          { t: "Perception", d: "Egocentric video, voice and gaze from the Quest Pro, streamed in real time over LiveKit to the DGX Spark." },
+          { t: "Procedure", d: "The manual becomes a graph of steps; RAG retrieves the relevant parts of the document." },
+          { t: "Check", d: "A VLM answers targeted questions about the assembly state to confirm the step or flag an error." },
+          { t: "Proactivity", d: "An intervention policy decides whether and when to speak, also using cognitive load estimated from gaze." },
+          { t: "Robot", d: "The agent coordinates the e.DO collaborative robot via ROS during the procedure (in progress)." }
+        ]
+      }
+    }
+  },
   {
     id: "harmony-vr",
     title: "Harmony VR — Singing the Light",
@@ -639,6 +707,48 @@ window.PROJECTS = [
   },
 
   /* ---------- LAB ---------- */
+  {
+    id: "gaia-agent",
+    lab: true,
+    title: "Agente GAIA · smolagents",
+    file: "gaia_agent.py",
+    year: "2026",
+    tags: ["ai"],
+    accent: "#ffcc4d",
+    cover: "",
+    gallery: [],
+    video: "",
+    stack: ["Python", "smolagents", "Hugging Face", "LLM tool calling", "Gradio"],
+    links: [],
+    it: {
+      tagline: "Un agente con strumenti per il benchmark GAIA, robusto ai guasti dei provider.",
+      context: "Lab · Hugging Face Agents Course",
+      role: "Progetto in autonomia",
+      concept: [
+        "GAIA misura se un agente sa risolvere domande reali che richiedono ricerca, ragionamento e uso di strumenti. L'obiettivo era costruire un agente che arrivasse in fondo al benchmark senza fermarsi al primo errore."
+      ],
+      did: [
+        "Agente smolagents con tool calling",
+        "Fallback tra più provider di modelli e checkpoint dei progressi",
+        "Pipeline di diffusion multi-view con demo Gradio"
+      ],
+      hood: null
+    },
+    en: {
+      tagline: "A tool-using agent for the GAIA benchmark, resilient to provider failures.",
+      context: "Lab · Hugging Face Agents Course",
+      role: "Solo project",
+      concept: [
+        "GAIA tests whether an agent can solve real questions that need search, reasoning and tool use. The goal was an agent that gets through the whole benchmark without stopping at the first error."
+      ],
+      did: [
+        "smolagents agent with tool calling",
+        "Multi-provider model fallback and progress checkpoints",
+        "Multi-view diffusion pipeline with a Gradio demo"
+      ],
+      hood: null
+    }
+  },
   {
     id: "ar-markerless",
     lab: true,
