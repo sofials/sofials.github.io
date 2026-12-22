@@ -69,7 +69,7 @@
   <label for="apiKey">Chiave API Gemini</label>
   <input id="apiKey" type="password" placeholder="AIza…" autocomplete="off">
   <label for="model">Modello</label>
-  <input id="model" value="gemini-2.5-flash">
+  <input id="model" value="gemini-3.5-flash-lite">
   <p>La chiave resta solo in questo browser e viene inviata solo a Google. Senza chiave la demo funziona in modalità
      "senza AI": scegli il luogo a mano e vedi i passaggi della guida trovati per la tua domanda.</p>
   <div class="row"><button class="secondary" id="btnClose">Chiudi</button><button class="primary" id="btnSave">Salva</button></div>
@@ -87,7 +87,7 @@ let PLACES = [], INDEX = null, current = null, lastImage = null, stream = null;
 function status(t) { $("status").textContent = t || ""; }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
 function apiKey() { return store.get("gemini_key"); }
-function modelName() { return store.get("gemini_model", "gemini-2.5-flash"); }
+function modelName() { return store.get("gemini_model", "gemini-3.5-flash-lite"); }
 
 // ---------- base di conoscenza ----------
 fetch("places.json").then(r => r.json()).then(data => {
@@ -201,7 +201,7 @@ function addMsg(html) { const log = $("log"); if (log) { log.insertAdjacentHTML(
 // ---------- impostazioni ----------
 $("btnSettings").onclick = () => { $("apiKey").value = apiKey(); $("model").value = modelName(); $("settings").showModal(); };
 $("btnClose").onclick = () => $("settings").close();
-$("btnSave").onclick = () => { store.set("gemini_key", $("apiKey").value.trim()); store.set("gemini_model", $("model").value.trim() || "gemini-2.5-flash"); $("settings").close(); status("Impostazioni salvate."); };
+$("btnSave").onclick = () => { store.set("gemini_key", $("apiKey").value.trim()); store.set("gemini_model", $("model").value.trim() || "gemini-3.5-flash-lite"); $("settings").close(); status("Impostazioni salvate."); };
 </script>
 </body>
 </html>
