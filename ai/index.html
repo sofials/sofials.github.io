@@ -54,7 +54,7 @@
       </div>
       <div>
         <div class="phone"><video src="media/guida.mp4" poster="media/guida-poster.webp" autoplay muted loop playsinline aria-label="La guida di Torino in uso: riconosce la Mole Antonelliana, risponde a una domanda e rifiuta una foto del Colosseo"></video></div>
-        <div class="phoneCap"><a href="guida/">Prova la guida</a><br><span>Foto: Luca Petrino e Sanjib Chaudhary, CC BY-SA 4.0, Wikimedia Commons</span></div>
+        <div class="phoneCap"><a href="#guida">La guida di Torino in funzione</a><br><span>Foto: Luca Petrino e Sanjib Chaudhary, CC BY-SA 4.0, Wikimedia Commons</span></div>
       </div>
     </div>
   </div>
@@ -137,6 +137,7 @@
 <style>
   #guida { background:var(--red); color:var(--cream); border-bottom:0; }
   #guida h2 { color:var(--cream); }
+  @media (min-width:1000px) { #guida .cols { grid-template-columns:1fr 1fr 270px; } #guida .phone { width:270px; } }
   #guida .when, #guida dt { color:var(--cream-60); }
   .score { display:flex; gap:40px; flex-wrap:wrap; margin:6px 0 24px; }
   .score div { font-size:15px; max-width:22ch; }
@@ -162,7 +163,6 @@
            se il luogo non c'è, o l'informazione manca, la guida lo dice.</p>
         <p>I testi vengono cercati per parole chiave direttamente nel telefono, senza server. È lo schema della tesi, camera, modello che
            capisce la scena, assistente, portato in una città.</p>
-        <div class="links"><a href="guida/">Prova la guida</a><a href="https://github.com/sofials/sofials.github.io/tree/main/ai/guida">Codice</a></div>
       </div>
       <div>
         <p>L'ho provata su 25 foto da Wikimedia Commons, scelte tra quelle meno curate: tram e cavi davanti, neve, folla, un rally in piazza,
@@ -174,6 +174,7 @@
         <p>L'unico errore: Piazza Vittorio Veneto presa per Piazza San Carlo, con confidenza 0,95. Sono due piazze porticate di Torino,
            e una confidenza alta non basta a escludere questi scambi. È una prova piccola, con foto scelte a mano, non un benchmark.</p>
       </div>
+      <div class="phone"><video src="media/guida.mp4" poster="media/guida-poster.webp" controls muted loop playsinline preload="metadata" aria-label="Video della guida di Torino in uso"></video></div>
     </div>
     <div class="tiles">
 <figure class="tile"><img loading="lazy" src="https://commons.wikimedia.org/wiki/Special:FilePath/Mole_Antonelliana_le_1_avril_2024.jpg?width=400" alt="Mole Antonelliana"><figcaption><b>Mole Antonelliana</b><span>riconosciuto, 1,00</span></figcaption></figure>
