@@ -206,23 +206,53 @@
   </div>
 </section>
 
+<style>
+  .tShots { display:grid; grid-template-columns:1.25fr 1fr; gap:14px; margin:8px 0 48px; }
+  .tShots figure { margin:0; } .tShots img { width:100%; height:auto; display:block; object-fit:cover; }
+  .tShots .a img { aspect-ratio:16/11; } .tShots .b { display:grid; gap:14px; align-content:start; }
+  .tShots .b img { aspect-ratio:16/8.4; }
+  .tShots figcaption { font-size:14px; margin-top:8px; }
+  .tSub { font:400 34px/1 Anton, sans-serif; text-transform:uppercase; color:var(--red); margin:0 0 18px; }
+  .t3 { display:grid; grid-template-columns:repeat(3, 1fr); gap:36px; margin-bottom:52px; }
+  .t3 h3 { font:700 18px/1.3 "Space Grotesk", sans-serif; margin:0 0 6px; } .t3 p { margin:0; font-size:16px; }
+  .t3 b.n { display:block; font:400 60px/1 Anton, sans-serif; color:var(--red); margin-bottom:8px; }
+  @media (max-width:860px) { .tShots, .t3 { grid-template-columns:1fr; } .t3 { gap:26px; } }
+</style>
 <section class="project" id="tesi">
   <div class="wrap">
     <h2 class="big">La tesi <span class="wip">work in progress</span></h2>
     <div class="cols">
-      <div>
-        <p class="when">Politecnico di Torino</p>
-        <p>Un assistente per chi monta un oggetto seguendo un manuale. Guarda il lavoro dalla camera di un Meta Quest 3S, capisce a che
-           passo sei e ti avvisa se ne salti uno o li fai nell'ordine sbagliato.</p>
-        <p>Unisce la sequenza dei passi ricavata dal manuale e un Vision-Language Model a cui faccio domande mirate su ogni passo.</p>
+      <p>Un assistente per chi monta un oggetto seguendo un manuale. Guarda il lavoro dalla camera di un Meta Quest 3S, capisce quali
+         passi sono fatti e avvisa se l'ordine è sbagliato.</p>
+      <p>Di solito questi sistemi vanno addestrati da capo per ogni oggetto. Io provo a farlo con un modello generale, guidato
+         dal manuale. Il banco di prova è un mezzo forestale LEGO Technic che il modello non ha mai visto.</p>
+    </div>
+    <div class="tShots">
+      <figure class="a"><img src="media/tesi/visore.webp" width="640" height="440" loading="lazy" alt="Due mani tengono il modello LEGO montato a metà, visto dalla camera del visore"><figcaption>Quello che vede il visore: una foto al secondo.</figcaption></figure>
+      <div class="b">
+        <figure><img src="media/tesi/webcam-1.webp" width="960" height="540" loading="lazy" alt="Il modello LEGO sul tavolo, senza il braccio"></figure>
+        <figure><img src="media/tesi/webcam-2.webp" width="960" height="540" loading="lazy" alt="Il modello LEGO sul tavolo mentre viene montato il braccio"><figcaption>Un'altra prova ripresa da una webcam fissa, per capire quanto conta il punto di vista.</figcaption></figure>
       </div>
-      <dl>
-        <dt>Modello</dt><dd>Qwen3.5-9B con fine-tuning LoRA su IndustReal e Assembly101, confrontato con NVIDIA Cosmos3 Nano.</dd>
-        <dt>Valutazione</dt><dd>Contro i metodi pubblicati, con le baseline di IndustReal rieseguite sulle stesse registrazioni.</dd>
-        <dt>Risultati</dt><dd>Alla pari con i metodi pubblicati sugli errori d'ordine di Assembly101; sotto la baseline migliore sul riconoscimento dei passi di IndustReal.</dd>
-        <dt>Limite</dt><dd>Non distingue ancora un pezzo montato bene da uno montato male.</dd>
-        <dt>Sistema</dt><dd>vLLM in Docker (API compatibile OpenAI, tool calling) su NVIDIA DGX Spark; app Unity sul visore.</dd>
-      </dl>
+    </div>
+
+    <h3 class="tSub">Come funziona</h3>
+    <div class="t3">
+      <div><h3>Il manuale diventa un grafo</h3><p>71 passi raggruppati in 9 fasi, con scritto cosa deve venire prima di cosa. Per un oggetto nuovo cambia il file, non il codice.</p></div>
+      <div><h3>Il modello guarda</h3><p>Qwen3.5-9B, con fine-tuning LoRA, risponde a domande semplici sulle foto: questo pezzo è montato, sì o no? Risponde in circa 0,4 secondi.</p></div>
+      <div><h3>L'agente decide</h3><p>Mette insieme le risposte nel tempo e le confronta con il grafo. Se arriva un passo prima di quello che serviva, avvisa.</p></div>
+    </div>
+
+    <h3 class="tSub">Cosa ho misurato finora</h3>
+    <div class="t3">
+      <div><b class="n">53,7</b><p>sugli errori d'ordine di Assembly101, alla pari con il miglior metodo pubblicato che ho confrontato (53,5). Il passo esatto però lo riconosce solo nel 27,5% dei casi.</p></div>
+      <div><b class="n">0,72</b><p>di F1 sui passi di IndustReal. Il metodo migliore arriva a 0,88, ma usa un rilevatore addestrato apposta su quell'oggetto.</p></div>
+      <div><b class="n">5 su 9</b><p>fasi riconosciute al momento giusto nella prima prova completa sul LEGO, nessuna in anticipo. Senza fine-tuning erano 4, con altre 4 accettate troppo presto.</p></div>
+    </div>
+
+    <div class="cols">
+      <div><h3 class="tSub">Cosa non fa</h3><p>Non distingue un pezzo montato bene da uno montato male: nei test ha accettato 11 errori su 13. Se il pezzo esce
+         dall'inquadratura o le mani lo coprono, può perdere un passo.</p></div>
+      <div><h3 class="tSub">Prossimi passi</h3><p>Prove dal vivo con errori d'ordine e passi saltati fatti apposta, poi uno studio con persone.</p></div>
     </div>
   </div>
 </section>
